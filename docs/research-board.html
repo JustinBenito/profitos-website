@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProfitOS redesign research</title>
+<meta name="claude:search" content="A research board for redesigning an AI sales CRM website: a positioning map of competitors, tables of Indian and global rivals grouped by type, and a filterable gallery of inspiration sites with what to borrow from each. White page with a green brand accent and a dark ink band, like a strategy dossier or competitive audit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a competitive audit a designer hands to the team before a redesign
+   IDEA a strategy dossier: finding first, a market map, then evidence and a mood board
+   PICTURE a positioning map (calling tool → full CRM, manual → AI agents) with ProfitOS in its corner
+   COLOUR white, ink #101b2c, ProfitOS green #00ae63 as the lead, mist #e8f7ef; night #0b1410
+   TYPE Outfit (the brand's own face) for display + Inter for text
+   LAYOUT title and four facts across the top, map full width beneath; phone stacks title, map, facts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1410);--ink:light-dark(#101b2c,#e9f1ec);--mute:light-dark(#526072,#9bb0a6);--line:light-dark(#dfe6e2,#22332b);--g:#00ae63;--gd:light-dark(#00874c,#3ddc94);--mist:light-dark(#e8f7ef,#10241a);--panel:light-dark(#f6f8f7,#111d17);--deep:light-dark(#101b2c,#06100b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700;max-width:22ch}
+h2{font-size:clamp(26px,3vw,36px);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;font-weight:500}
+p{margin:0 0 12px}
+a{color:var(--gd)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{background:var(--mist);outline:none}
+.lede{font-size:17px;color:var(--mute);max-width:66ch;margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:26px}
+.facts div{background:var(--bg);padding:14px 16px}
+.facts b{display:block;font:700 clamp(24px,3vw,32px)/1.1 Outfit,sans-serif;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mute)}
+.mapbox{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.fig{position:relative;min-height:460px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:28px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.grp{margin-top:30px}
+.grp h3{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.grp h3 i{width:12px;height:12px;border-radius:50%;flex:none}
+.grp>p{color:var(--mute);font-size:15px;max-width:70ch}
+.deep{background:var(--deep);color:#e9f1ec}
+.deep h2{color:#fff}
+.deep .lede{color:#a9bdb3}
+.fixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:22px;margin-top:24px}
+.fixes div{border-top:2px solid var(--g);padding-top:12px}
+.fixes h3{color:#fff;margin-bottom:6px}
+.fixes p{color:#c3d3cb;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chips button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--g)}
+.chips button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18em),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--gd)}
+.card .url{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.card p{font-size:15px;margin:0}
+.card .use{font-size:14px;background:var(--mist);border-radius:8px;padding:8px 10px;margin-top:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mute)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px;margin-top:14px}
+.tools a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.tools a:hover{border-color:var(--g)}
+.tools small{display:block;color:var(--mute);font-size:13px}
+.src{font-size:14px;columns:2 18em}
+.src li{margin-bottom:4px;break-inside:avoid}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media(max-width:600px){.fig{min-height:400px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px;font-weight:400}.stack td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+<a href="#top">Overview</a><a href="#map">Market map</a><a href="#rivals">Competitors</a><a href="#fixes">Redesign brief</a><a href="#inspo">Inspiration</a><a href="#sources">Sources</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+<h1>ProfitOS sells five tools in one. The site takes 21 sections to say it.</h1>
+<p class="lede">ProfitOS is an India-first AI CRM for teams that sell by phone and WhatsApp: AI voice agent, cloud telephony, CRM, automations and WhatsApp API in one plan. Its rivals mostly own one or two of those layers. The redesign should make "all five, connected" obvious in the first screen, then prove it with the real product.</p>
+<div class="facts">
+<div><b>~15,900px</b><span>homepage height on desktop</span></div>
+<div><b>21</b><span>sections, from hero to footer</span></div>
+<div><b>15</b><span>feature cards with Unicode glyph icons</span></div>
+<div><b>₹2,999</b><span>starting price a month, before GST</span></div>
+</div>
+
+<section id="map" class="mapbox" aria-label="Positioning map">
+<h3>Where ProfitOS sits: the only dot in the AI-agent + full-CRM corner with India pricing</h3>
+<div class="fig"><svg id="map-svg" role="img" aria-label="Competitors plotted by product breadth and AI depth"></svg></div>
+<div class="key" id="key"></div>
+<p class="note">Placement is an editorial judgement from each company's public positioning, not measured data.</p>
+</section>
+</div></header>
+
+<section class="band" id="rivals"><div class="wrap">
+<h2>Competitors, grouped by what they would replace</h2>
+<p class="lede">A buyer comparing ProfitOS is usually weighing a calling CRM, or a stack of telephony + WhatsApp + AI-agent tools. Both groups matter for messaging; the first is who the comparison table should name.</p>
+<div id="groups"></div>
+</div></section>
+
+<section class="band deep" id="fixes"><div class="wrap">
+<h2>What the competitive picture says the redesign should do</h2>
+<p class="lede">Observations from the live site on 10 Dec 2026, set against how rivals present themselves.</p>
+<div class="fixes">
+<div><h3>Lead with the five-in-one</h3><p>Rivals each own one layer. Make the hero a live diagram of call, transcript, CRM update and WhatsApp follow-up for one lead, instead of four stat tiles.</p></div>
+<div><h3>Cut 21 sections to about 9</h3><p>Hero, the seven leaks, how it works, ecosystem, AI receptionist, industries, comparison, pricing, start. Fold "Platform in action", "Explore intelligence" and "Automation concept" into one tabbed demo.</p></div>
+<div><h3>Show the real product</h3><p>Text-built mockups and emoji avatars read as a prototype. Use real, cropped screenshots of the pipeline, call scorecard and transcript, like Attio and Gong do.</p></div>
+<div><h3>15 features into 4 pillars</h3><p>Engage (voice agent, telephony), Understand (transcripts, intent, scoring), Act (assignment, automations, WhatsApp), Manage (CRM, analytics). One icon set, not glyphs.</p></div>
+<div><h3>Name the comparison</h3><p>"Traditional CRM" is vague. Compare against the real choice: a calling CRM, or a stitched stack of dialler + WhatsApp tool + AI agent, with the monthly total of that stack.</p></div>
+<div><h3>Add proof you already have</h3><p>There are no customer logos, case numbers or reviews yet. The "measure it with you from week one" section is the place for real before/after figures once you have them.</p></div>
+<div><h3>Keep pricing transparent</h3><p>Published INR pricing and the plan finder are a real edge: TeleCRM, LeadSquared and most AI-voice vendors hide prices. Make it a top-level page, not section 16.</p></div>
+<div><h3>Make industries a doorway</h3><p>Education, healthcare, real estate and finance each deserve a landing page with their own pipeline stages, as Meritto does for education.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="inspo"><div class="wrap">
+<h2>Inspiration, matched to the section it helps</h2>
+<p class="lede">Filter by the part of the ProfitOS page you are redesigning. Each card says what to borrow, not what to copy.</p>
+<div class="chips" id="chips" role="group" aria-label="Filter inspiration"></div>
+<div class="cards" id="cards"></div>
+<h3 style="margin-top:36px">Galleries to keep digging</h3>
+<div class="tools" id="tools"></div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="https://profitos.si/">profitos.si</a>, read 10 Dec 2026</li>
+<li><a href="https://prospeo.io/s/telecrm-alternatives">Prospeo: TeleCRM alternatives 2026</a></li>
+<li><a href="https://telecrm.in/blog/salesforce-crm/">TeleCRM: Salesforce alternatives for India</a></li>
+<li><a href="https://kylas.io/kylas-vs-leadsquared">Kylas vs LeadSquared</a></li>
+<li><a href="https://www.leadsquared.com/invorto/">LeadSquared Invorto voice AI</a></li>
+<li><a href="https://www.squadstack.ai/voicebot/ai-voice-agent">SquadStack AI voice agent</a></li>
+<li><a href="https://caller.digital/ai-voice-agent-india">Caller.digital</a></li>
+<li><a href="https://edesy.in/blog/ai-voice-agents-that-integrate-with-indian-crms-2026">Edesy: AI voice agents for Indian CRMs</a></li>
+<li><a href="https://frejun.com/telecmi-alternative/">FreJun: TeleCMI alternatives</a></li>
+<li><a href="https://www.goodfirms.co/software/telecrm">GoodFirms: TeleCRM</a></li>
+</ul>
+<p class="note">Many comparison sources are written by vendors. Check pricing and features with each company before quoting them on the new site.</p>
+</div></section>
+<footer class="band"><div class="wrap">Research board for the ProfitOS website redesign · December 2026</div></footer>
+
+<script>
+{
+const C={crm:'#00ae63',ai:'#7a5cff',tel:'#e0861a',wa:'#25a5d9',glob:'#8a96a3'};
+const groups=[
+{k:'crm',name:'Calling & WhatsApp CRMs in India',note:'Closest like-for-like rivals. Same buyer, same price conversation.',rows:[
+['TeleCRM','telecrm.in','India-first CRM for MSMEs that sell by calling and WhatsApp; SIM-based calling, lead capture','Most direct rival; strong SEO comparison pages'],
+['Kylas','kylas.io','Sales CRM for Indian SMBs with calling and WhatsApp; claims native agentic AI; flat-rate plan','Competes on simple pricing'],
+['LeadSquared','leadsquared.com','Large sales-execution CRM for education, health, finance; Invorto voice AI add-on','Enterprise incumbent in your target industries'],
+['Meritto','meritto.com','Admissions CRM for universities and colleges (formerly NoPaperForms)','Owns the education enquiry-to-enrolment story'],
+['Calley','calley.in','Auto-dialler app with WhatsApp follow-ups for telecalling teams','Budget alternative for small teams'],
+['Zoho CRM','zoho.com/crm','General CRM most Indian SMBs already know; you sync with it','The default "traditional CRM" buyers mean']]},
+{k:'ai',name:'AI voice agents',note:'They sell the "AI calls your leads" part alone, usually with custom pricing.',rows:[
+['SquadStack','squadstack.ai','Humanoid AI agents built for high-volume Indian sales calls','Strongest India AI-calling brand'],
+['Caller.digital','caller.digital','Agentic voice AI for regulated Indian sectors; CRM connectors','Sells compliance (DPDP, RBI, IRDAI)'],
+['Edesy','edesy.in','AI voice agents that plug into Kylas, LeadSquared and other CRMs','Shows buyers stitching AI onto an old CRM'],
+['Retell AI / Vapi','retellai.com · vapi.ai','Global voice-agent platforms for builders','Benchmark for how voice demos look']]},
+{k:'tel',name:'Cloud telephony',note:'Partners as well as rivals: Exotel is one of your providers.',rows:[
+['Exotel','exotel.com','Cloud calling, IVR and contact-centre APIs for Indian enterprises','Your provider; also adds AI and CRM-lite'],
+['Ozonetel','ozonetel.com','Cloud contact centre with AI and omnichannel','Contact-centre buyers'],
+['MyOperator','myoperator.com','Business phone, IVR and WhatsApp for Indian SMBs','Same SMB buyer, telephony-first'],
+['Knowlarity / FreJun','knowlarity.com · frejun.com','Cloud calling with CRM integrations','Bolt-on dialler alternative']]},
+{k:'wa',name:'WhatsApp Business platforms',note:'Also partners. Buyers often already pay for one of these.',rows:[
+['Interakt','interakt.shop','WhatsApp commerce and broadcast tool for SMBs','Low-cost WhatsApp-only option'],
+['WATI · Gallabox','wati.io · gallabox.com','WhatsApp API inboxes and chatbots','Integrated with ProfitOS'],
+['AiSensy','aisensy.com','WhatsApp marketing and bot builder','Popular with Indian SMBs']]},
+{k:'glob',name:'Global sales platforms',note:'Not price rivals, but they set the visual bar buyers compare you with.',rows:[
+['Gong','gong.io','Revenue intelligence: call recording, analysis and coaching','Reference for conversation-intelligence UX'],
+['JustCall · Aircall','justcall.io · aircall.io','Cloud phone with AI call summaries for sales teams','International dialler alternative'],
+['Close','close.com','CRM with built-in calling for small sales teams','Closest global analogue to the all-in-one idea']]}];
+const pts=[['ProfitOS',88,86,'crm',1],['TeleCRM',66,38,'crm'],['Kylas',78,52,'crm'],['LeadSquared',93,60,'crm'],['Meritto',84,24,'crm'],['Zoho CRM',97,14,'crm'],['Calley',52,20,'crm'],
+['SquadStack',28,90,'ai'],['Caller.digital',44,78,'ai'],['Retell / Vapi',12,96,'ai'],['Exotel',22,42,'tel'],['MyOperator',36,28,'tel'],['Ozonetel',12,58,'tel'],['WATI · Interakt',30,8,'wa'],['Gong',62,72,'glob'],['JustCall',46,58,'glob'],['Close',74,36,'glob']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('key').innerHTML=groups.map(g=>`<span><i style="background:${C[g.k]}"></i>${esc(g.name)}</span>`).join('');
+document.getElementById('groups').innerHTML=groups.map(g=>`<div class="grp"><h3><i style="background:${C[g.k]}"></i>${esc(g.name)}</h3><p>${esc(g.note)}</p><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Site</th><th>What it is</th><th>Why it matters to ProfitOS</th></tr></thead><tbody>${g.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
+const s=document.getElementById('map-svg');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const sm=W<520;const m={l:sm?14:34,r:sm?14:20,t:14,b:sm?44:40};const x=v=>m.l+v/100*(W-m.l-m.r),y=v=>H-m.b-v/100*(H-m.t-m.b);
+let o=`<rect x="${x(70)}" y="${y(100)}" width="${x(100)-x(70)}" height="${y(70)-y(100)}" fill="#00ae63" opacity=".1" rx="10"/>`;
+o+=`<line x1="${x(0)}" y1="${y(50)}" x2="${x(100)}" y2="${y(50)}" stroke="var(--line)"/><line x1="${x(50)}" y1="${y(0)}" x2="${x(50)}" y2="${y(100)}" stroke="var(--line)"/>`;
+o+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(100)}" y2="${y(0)}" stroke="var(--mute)"/><line x1="${x(0)}" y1="${y(0)}" x2="${x(0)}" y2="${y(100)}" stroke="var(--mute)"/>`;
+o+=`<text x="${x(0)}" y="${H-m.b+20}">${sm?'One channel':'Single channel tool'}</text><text x="${x(100)}" y="${H-m.b+20}" text-anchor="end">${sm?'Full CRM →':'Full CRM + channels →'}</text>`;
+o+=sm?`<text x="${x(0)+4}" y="${H-m.b+36}" fill="var(--mute)">↑ AI depth</text>`:`<text transform="translate(${m.l-14} ${y(50)}) rotate(-90)" text-anchor="middle">Manual calling → AI agents</text>`;
+pts.forEach(p=>{const cx=x(p[1]),cy=y(p[2]),me=p[4],r=me?9:6,left=p[1]>80;o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${C[p[3]]}" stroke="var(--panel)" stroke-width="2"/>`;
+o+=`<text x="${left?cx-r-6:cx+r+6}" y="${cy+4}" text-anchor="${left?'end':'start'}" style="${me?'font-weight:700;font-size:15px':''}">${esc(sm&&p[0].length>12?p[0].split(' ')[0]:p[0])}</text>`});
+s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+
+const inspo=[
+['Attio','attio.com','CRM','Calm, precise CRM site with real product crops that animate in place. Proof that a CRM can look premium without stock art.','Product screenshots framed at a slight crop; one accent colour against near-white.',['Hero','Product shots']],
+['Gong','gong.io','Revenue intelligence','Tells the conversation-intelligence story with transcripts, deal boards and coaching scorecards.','How to show call scoring and AI coaching as real UI, for your "Explore intelligence" tabs.',['Product shots','Features']],
+['Retell AI','retellai.com','Voice agents','Hero lets you hear an agent call; voice is the product, so sound and waveform lead.','A "Hear the AI agent" play button in your hero instead of a simulated text call.',['Hero','Demo']],
+['Sierra','sierra.ai','AI agents','Warm, editorial brand for an AI agent company; lots of air and one strong message per screen.','Confidence through restraint: fewer sections, bigger statements.',['Hero','Brand']],
+['Linear','linear.app','Product tool','Dark, crisp, fast; features shown as tight product details with short captions.','Feature grid where each tile is a cropped UI detail, not an icon.',['Features','Product shots']],
+['Clay','clay.com','Sales data','Playful illustration and strong colour inside a serious B2B sales tool.','Give the "seven leaks" section its own illustrated pipeline with leaks marked.',['Brand','Features']],
+['Intercom Fin','intercom.com/fin','AI agent','Explains an AI agent with a live conversation, outcomes and a clear per-resolution price.','How to pair an AI demo with simple usage-based pricing (your credits).',['Demo','Pricing']],
+['Close','close.com','Calling CRM','The global "CRM with built-in calling" analogue; plain-spoken copy and honest comparison pages.','Comparison pages that name rivals fairly; copy written in the buyer\'s words.',['Comparison','Copy']],
+['Aircall','aircall.io','Cloud phone','Telephony made friendly: integrations wall, use-case pages and clear plan tables.','An integrations grid for Plivo, Exotel, WATI, Gallabox, Meta and Zoho.',['Integrations','Pricing']],
+['Folk','folk.app','CRM','Light, friendly CRM with short pages and strong per-use-case landing pages.','Template for industry pages: education, healthcare, real estate, finance.',['Industries','Hero']],
+['Stripe','stripe.com/pricing','Pricing','Transparent pricing with calculators and clear add-ons.','Lift the plan finder to a pricing page with a live monthly total including GST.',['Pricing']],
+['Vapi','vapi.ai','Voice agents','Dev-leaning dark site where the agent demo is the first thing you touch.','Interactive "call me now" demo pattern for the AI receptionist section.',['Demo']]];
+const tools=[['Godly','godly.website','Animated landing pages'],['Land-book','land-book.com','SaaS landing galleries'],['SaaS Landing Page','saaslandingpage.com','Filter by section type'],['Lapa Ninja','lapa.ninja','Landing pages by category'],['Mobbin','mobbin.com','Real app UI for product shots'],['Refero','refero.design','Web and app UI references'],['Dribbble','dribbble.com/search/ai-crm','AI CRM concept shots'],['SaaSFrame','saasframe.io','Pricing and section examples']];
+const filters=['All',...new Set(inspo.flatMap(i=>i[5]))];let cur='All';
+const chips=document.getElementById('chips'),cards=document.getElementById('cards');
+const render=()=>{chips.innerHTML=filters.map(f=>`<button type="button" id="f-${esc(f.replace(/\s/g,''))}" aria-pressed="${f===cur}" data-f="${esc(f)}">${esc(f)}</button>`).join('');
+cards.innerHTML=inspo.filter(i=>cur==='All'||i[5].includes(cur)).map(i=>`<article class="card"><h3><a href="https://${esc(i[1])}">${esc(i[0])}</a></h3><div class="url">${esc(i[1])} · ${esc(i[2])}</div><p>${esc(i[3])}</p><div class="tags">${i[5].map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="use"><b>Borrow:</b> ${esc(i[4])}</div></article>`).join('')};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;try{localStorage.setItem('pf-f',cur)}catch(_){}render();document.querySelector(`[data-f="${CSS.escape(cur)}"]`)?.focus()});
+try{const v=localStorage.getItem('pf-f');if(v&&filters.includes(v))cur=v}catch(_){}
+render();
+document.getElementById('tools').innerHTML=tools.map(t=>`<a href="https://${esc(t[1])}"><b>${esc(t[0])}</b><small>${esc(t[2])} · ${esc(t[1])}</small></a>`).join('');
+}
+</script>
+</body>
+</html>
