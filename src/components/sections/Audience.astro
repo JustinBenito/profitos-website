@@ -1,11 +1,11 @@
 ---
-// Who it's for: cream card with the role on top and a cut-out person
-// (public/people/*.webp) in the same inset Grainient panel as the feature cards, plus one product widget.
+// Who it's for: editorial portrait cards, set apart from the feature bento. The Grainient portrait
+// (public/people/*.webp) is the card; the role sits beneath it on the page, plus one product widget.
 // Widget figures are sample UI for illustration.
 const roles = [
-  { k: 'rep', t: 'Sales reps', p: 'Less typing, fewer missed follow-ups.', pos: '20% 30%', glow: '62% 38%' },
-  { k: 'manager', t: 'Sales managers', p: 'Hear every call without listening to every call.', pos: '75% 25%', glow: '58% 40%' },
-  { k: 'owner', t: 'Business owners', p: 'Grow enquiries without growing headcount.', pos: '50% 55%', glow: '62% 40%' },
+  { k: 'rep', tag: 'On the phones', t: 'Sales reps', p: 'Less typing, fewer missed follow-ups.', pos: '20% 30%', w: { l: 'WhatsApp follow-up', v: 'Sent 2 min after call' } },
+  { k: 'manager', tag: 'Running the team', t: 'Sales managers', p: 'Hear every call without listening to every call.', pos: '75% 25%', w: { l: 'Call score', v: '86 · Strong close' } },
+  { k: 'owner', tag: 'Running the business', t: 'Business owners', p: 'Grow enquiries without growing headcount.', pos: '50% 55%', w: { l: 'Enquiries this week', v: '1,240 · up 32%' } },
 ];
 const spark = [38, 44, 41, 52, 58, 64, 78];
 ---
@@ -14,34 +14,25 @@ const spark = [38, 44, 41, 52, 58, 64, 78];
 <p class="lede">Reps, managers and owners. Everyone gets time back.</p>
 <div class="roles" data-roles>
   {roles.map((r) => (
-    <article class={`role role-${r.k}`} style={`--pos:${r.pos};--glow:${r.glow}`}>
-      <div class="role-copy">
-        <h3>{r.t}</h3>
-        <p>{r.p}</p>
-      </div>
+    <article class={`role role-${r.k}`} style={`--pos:${r.pos}`}>
       <div class="role-panel">
       <img class="person" src={`/people/${r.k}.webp`} alt="" width="640" height="733" decoding="async" />
 
-      {r.k === 'rep' && (
-        <div class="w w-msg" aria-hidden="true">
-          <div class="w-top"><span class="wa"><img src="/logos/whatsapp.svg" alt="" width="12" height="12" /></span><b>Follow-up sent</b><time>2 min after call</time></div>
-          <p class="w-bubble">Hi Arun, sharing the BBA fee sheet and hostel details. Visit on Saturday?
-            <span class="w-read"><svg viewBox="0 0 18 12"><path d="M1 6.5 4.5 10 11 2.5M7.5 9.5 8 10l6.5-7.5" /></svg></span></p>
-        </div>
-      )}
-      {r.k === 'manager' && (
-        <div class="w w-score" aria-hidden="true">
-          <svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" /><circle class="on" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="86 100" /></svg>
-          <b class="ring-n">86</b>
-          <div><small>Call score</small><b>Strong close</b><span>Coaching note added</span></div>
-        </div>
-      )}
-      {r.k === 'owner' && (
-        <div class="w w-stat" aria-hidden="true">
-          <div><small>Enquiries this week</small><b>1,240</b><span class="w-up">+32%</span></div>
-          <div class="w-spark">{spark.map((h, n) => <i style={`height:${h}%`} class={n === spark.length - 1 ? 'now' : ''} />)}</div>
-        </div>
-      )}
+      <div class="w" aria-hidden="true">
+        {r.k === 'rep' && <span class="w-ic w-wa"><img src="/logos/whatsapp.svg" alt="" width="14" height="14" /></span>}
+        {r.k !== 'rep' && <span class="w-ic" set:html={r.k === 'manager'
+          ? '<svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg>'
+          : '<svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-7M15 8h5v5"/></svg>'} />}
+        <div class="w-txt"><small>{r.w.l}</small><b>{r.w.v}</b></div>
+        {r.k === 'rep' && <svg class="w-end ticks" viewBox="0 0 18 12"><path d="M1 6.5 4.5 10 11 2.5M7.5 9.5 8 10l6.5-7.5" /></svg>}
+        {r.k === 'manager' && <svg class="w-end ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" /><circle class="on" cx="18" cy="18" r="14" pathLength="100" stroke-dasharray="86 100" /></svg>}
+        {r.k === 'owner' && <span class="w-end w-spark">{spark.map((h, n) => <i style={`height:${h}%`} class={n === spark.length - 1 ? 'now' : ''} />)}</span>}
+      </div>
+      </div>
+      <div class="role-copy">
+        <span class="role-tag">{r.tag}</span>
+        <h3>{r.t}</h3>
+        <p>{r.p}</p>
       </div>
     </article>
   ))}
