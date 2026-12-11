@@ -1,20 +1,49 @@
-<section class="band hero"><div class="wrap">
+---
+// Landing. The stage is a live demo: pick an industry and watch the AI work one lead,
+// from the first message to a booked next step. Content lives in src/scripts/hero.js.
+const icon = {
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  replay: '<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+---
+<section class="band hero" aria-labelledby="hero-title"><div class="wrap">
 <div class="hero-copy">
 <span class="tag">[ AI CRM for calling &amp; WhatsApp teams ]</span>
-<h1>Turn every conversation into profit.</h1>
+<h1 id="hero-title"><span class="ln">Turn every conversation</span> <span class="ln">into <span class="mark">profit.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17C60 8 140 5 296 12" /></svg></span></span></h1>
 <p class="lede">Every lead answered, qualified and followed up by AI, so your team only talks to buyers.</p>
-<div class="hero-cta"><a class="btn pri" href="https://cal.com/profitos-ai-crm/demo">Book a demo</a><a class="tlink" href="#journey">See how it works →</a></div>
+<div class="hero-cta"><a class="btn pri" href="https://cal.com/profitos-ai-crm/demo">Book a demo</a><a class="tlink" href="#demo">Watch it work ↓</a></div>
 </div>
-<div class="stage grain">
-<div class="leadcard" aria-label="Example: what ProfitOS did with one new lead">
-<div class="lc-head"><span class="av">AR</span><div><b>Arun R.</b><small>Admission enquiry · 9:41 pm</small></div><span class="hot">Hot lead</span></div>
-<ul class="lc-steps">
-<li><i></i><span>AI called within seconds</span><time>9:41 pm</time></li>
-<li><i></i><span>Qualified: wants a campus visit</span><time>9:44 pm</time></li>
-<li><i></i><span>Visit booked for Saturday, 11:00</span><time>9:44 pm</time></li>
-<li><i></i><span>WhatsApp sent, Priya assigned</span><time>9:45 pm</time></li>
-</ul>
+
+<div class="stage grain" id="demo">
+<div class="demo" data-demo>
+  <div class="demo-bar">
+    <p class="night"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon.moon} /><time id="d-clock">9:41 pm</time><span>Your team is offline. ProfitOS is on.</span></p>
+    <div class="d-tabs" role="tablist" aria-label="Pick an industry" id="d-tabs"></div>
+    <button class="d-replay" type="button" id="d-replay" aria-label="Replay the conversation"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon.replay} /></button>
+  </div>
+
+  <div class="demo-grid">
+    <div class="convo" aria-live="polite">
+      <div class="convo-head">
+        <span class="chan" id="d-chan"></span>
+        <div><b id="d-title"></b><small id="d-sub"></small></div>
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <ol class="msgs" id="d-msgs"></ol>
+    </div>
+
+    <div class="crm">
+      <div class="crm-head"><span class="av" id="d-av"></span><div><b id="d-name"></b><small id="d-src"></small></div><span class="score-badge" id="d-badge">New</span></div>
+      <dl class="fields" id="d-fields"></dl>
+      <div class="score"><span>Lead score</span><div class="meter"><i id="d-meter"></i></div><b id="d-score">0</b></div>
+      <ul class="outcome" id="d-out"></ul>
+    </div>
+  </div>
 </div>
-<p class="sample">Sample lead, for illustration.</p>
+<p class="sample">Sample conversations, for illustration.</p>
 </div>
 </div></section>
+
+<script>
+  import '../../scripts/hero.js';
+</script>
