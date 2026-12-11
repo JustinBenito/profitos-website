@@ -1,9 +1,48 @@
+---
+// Who it's for: each card is the Grainient gradient with the role on top, a cut-out person
+// (public/people/*.webp) anchored to the bottom, and one small product chip. Chip figures are sample UI.
+const roles = [
+  { k: 'rep', t: 'Sales reps', p: 'Less typing, fewer missed follow-ups.', pos: '20% 30%',
+    chip: { ic: 'check', b: 'Follow-up sent', s: 'WhatsApp · 2 min after the call' } },
+  { k: 'manager', t: 'Sales managers', p: 'Hear every call without listening to every call.', pos: '75% 25%',
+    chip: { ic: 'score', b: 'Call score 86', s: 'Coaching note added' } },
+  { k: 'owner', t: 'Business owners', p: 'Grow enquiries without growing headcount.', pos: '50% 55%',
+    chip: { ic: 'up', b: '1,240 enquiries', s: 'Handled this week, same team' } },
+];
+const ic: Record<string, string> = {
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  score: '<path d="M4 19h16M7 16V11M12 16V7M17 16v-3"/>',
+  up: '<path d="M4 16l5-5 4 4 7-7M15 8h5v5"/>',
+};
+---
 <section class="band" id="who"><div class="wrap">
-<h2>Built for teams that <span class="acc">sell</span> on the phone and on WhatsApp.</h2>
-<p class="lede">From the rep making the calls to the owner watching the numbers, everyone gets their time back.</p>
-<div class="roles">
-<div class="role grain"><h3>For sales reps</h3><p>Less typing and fewer missed follow-ups. Walk into every call knowing what the lead already said.</p></div>
-<div class="role" style="background:var(--ink)"><h3>For sales managers</h3><p>Hear every call without listening to every call. Scores and coaching notes show who needs help on what.</p></div>
-<div class="role" style="background:var(--signal-ink)"><h3>For growing businesses</h3><p>Scale enquiries without scaling headcount. One system that grows from three users to a hundred.</p></div>
+<h2>Built for the whole <span class="acc">sales team.</span></h2>
+<p class="lede">Reps, managers and owners. Everyone gets time back.</p>
+<div class="roles" data-roles>
+  {roles.map((r) => (
+    <article class="role" style={`--pos:${r.pos}`}>
+      <div class="role-copy">
+        <h3>{r.t}</h3>
+        <p>{r.p}</p>
+      </div>
+      <img src={`/people/${r.k}.webp`} alt="" width="640" height="733" decoding="async" />
+      <div class="role-chip" aria-hidden="true">
+        <span set:html={`<svg viewBox="0 0 24 24">${ic[r.chip.ic]}</svg>`} />
+        <div><b>{r.chip.b}</b><small>{r.chip.s}</small></div>
+      </div>
+    </article>
+  ))}
 </div>
 </div></section>
+
+<script>
+  // Lift each person into place as the cards come into view (skipped for reduced motion).
+  const cards = document.querySelectorAll<HTMLElement>('[data-roles] .role');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) cards.forEach((c) => c.classList.add('in'));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.35 });
+    cards.forEach((c) => io.observe(c));
+  }
+</script>
