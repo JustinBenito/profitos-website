@@ -304,7 +304,7 @@ input[type=range]{width:100%;accent-color:var(--lime);height:32px}
 .final .mark{width:72px;height:58px;color:#fff;margin-bottom:28px}
 .final h2{color:#fff;max-width:16ch;font-size:clamp(36px,5.4vw,68px)}
 footer{background:var(--ink);color:#c9ccc6;font-size:15px}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:28px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px}
 @media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
 footer .h4{color:#fff;font-size:15px;margin-bottom:10px}
 footer a{display:block;text-decoration:none;padding:4px 0;color:#c9ccc6}
