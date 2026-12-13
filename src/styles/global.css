@@ -637,7 +637,7 @@ h1 .acc,h2 .acc{padding-right:.04em}
 }
 @media(max-width:1000px){
   .mw-stage{top:84px;height:calc(100svh - 84px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px;align-items:start;padding:8px 0 0}
-  .cl-wrap{--S:min(720px,calc((100svh - 230px) / .715));margin:calc(var(--S) * -.07) 0 0 calc(50% - var(--S) * .36)}
+  .cl-wrap{--S:min(150vw,calc((100svh - 230px) / .74));margin:calc(var(--S) * -.07) 0 0 calc(50% - var(--S) * .36)}
   .mw-copy{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
   .mw-cost{margin:0;text-align:right}
 }
@@ -652,7 +652,8 @@ h1 .acc,h2 .acc{padding-right:.04em}
   .mw-cost b{font-size:30px}
   .mw-cost span{font-size:13px}
   /* centre the phone itself; the phone has to end above the fold, the arm runs off it */
-  .cl-wrap{--S:min(640px,calc((100svh - 296px) / .715))}
+  /* no fixed cap: on any phone height the phone ends just above the fold and the arm (the lower 26%) runs off it */
+  .cl-wrap{--S:min(210vw,calc((100svh - 296px) / .74))}
 }
 @media(prefers-reduced-motion:reduce){
   .mw{height:auto}.mw-stage{position:relative;top:0;height:auto;min-height:0;padding:20px 0}.mw-hint{display:none}
