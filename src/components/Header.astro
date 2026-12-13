@@ -1,5 +1,18 @@
 <header class="nav"><div class="wrap">
 <a class="logo" href="#top" aria-label="ProfitOS home"><svg><use href="#mk"/></svg><span>profit<b>OS</b></span></a>
-<nav class="links" aria-label="Main"><a href="#platform">Features</a><a href="#who">Who it's for</a><a href="#journey">How it works</a><a href="#pricing">Pricing</a></nav>
+<nav class="links" id="nav-links" aria-label="Main"><a href="#platform">Features</a><a href="#who">Who it's for</a><a href="#journey">How it works</a><a href="#pricing">Pricing</a></nav>
 <a class="btn pri" href="https://cal.com/profitos-ai-crm/demo">Book a demo</a>
+<button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><i></i><i></i></button>
 </div></header>
+
+<script>
+  // floating bar: a soft shadow once the page scrolls; on phones the menu button opens the links
+  const nav = document.querySelector<HTMLElement>('.nav')!;
+  const btn = nav.querySelector<HTMLButtonElement>('.nav-menu')!;
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const set = (open: boolean) => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.querySelectorAll('.links a').forEach((a) => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+</script>

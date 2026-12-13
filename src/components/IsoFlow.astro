@@ -95,11 +95,21 @@ const [wx, wy] = top(last.x, last.y);
     </g>
 
     <!-- dots: in from every source, then out to each outcome -->
+    <!-- trails: a lit stretch of wire that travels with each dot -->
+    <g class="iso-anim iso-trail">
+      {[...sources.map((s) => ({ ...s, c: 'in' })), ...outs.map((o) => ({ ...o, c: 'out' }))].map((w) => (
+        <path class={w.c} d={w.wire} pathLength="100" stroke-dasharray="32 140" stroke-dashoffset="32" opacity="0">
+          <animate attributeName="stroke-dashoffset" dur={`${DUR}s`} repeatCount="indefinite" values="32;32;-68;-68" keyTimes={kt(0, w.a, w.b, 1)} calcMode="spline" keySplines="0 0 1 1;.45 0 .25 1;0 0 1 1" />
+          <animate attributeName="opacity" dur={`${DUR}s`} repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes={kt(0, w.a, w.a + 0.02, w.b, w.b + 0.05, 1)} />
+        </path>
+      ))}
+    </g>
+
     <g class="iso-anim">
       {[...sources.map((s) => ({ ...s, c: 'in' })), ...outs.map((o) => ({ ...o, c: 'out' }))].map((w) => (
         <g class={`iso-dot ${w.c}`} opacity="0">
           <circle r="11" class="halo" /><circle r="5" />
-          <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={w.wire} keyPoints="0;0;1;1" keyTimes={kt(0, w.a, w.b, 1)} calcMode="linear" />
+          <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={w.wire} keyPoints="0;0;1;1" keyTimes={kt(0, w.a, w.b, 1)} calcMode="spline" keySplines="0 0 1 1;.45 0 .25 1;0 0 1 1" />
           <animate attributeName="opacity" dur={`${DUR}s`} repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes={kt(0, w.a, w.a + 0.03, w.b - 0.01, w.b, 1)} />
         </g>
       ))}
