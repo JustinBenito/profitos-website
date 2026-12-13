@@ -6,10 +6,12 @@
 </div></header>
 
 <script>
-  // floating bar: a soft shadow once the page scrolls; on phones the menu button opens the links
+  // floating bar: clear over the dark hero, a light pill with a soft shadow below it; on phones the menu button opens the links
   const nav = document.querySelector<HTMLElement>('.nav')!;
   const btn = nav.querySelector<HTMLButtonElement>('.nav-menu')!;
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  // over the dark hero the bar goes clear with light text; past it, a solid light pill
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const onScroll = () => { nav.classList.toggle('scrolled', scrollY > 8); nav.classList.toggle('on-dark', !!hero && hero.getBoundingClientRect().bottom > 90); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const set = (open: boolean) => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
   btn.addEventListener('click', () => set(!nav.classList.contains('open')));
