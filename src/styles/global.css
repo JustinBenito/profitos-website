@@ -945,3 +945,11 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .bars>i:nth-child(4n+2){--hl:.15}.bars>i:nth-child(4n+3){--hl:.05}.bars>i:nth-child(5n){--hl:.12}.bars>i:nth-child(7n+1){--hl:.03}
 /* the bar keeps its height when the phone menu opens: the menu overlays the page instead of pushing it down */
 @media(max-width:860px){.nav{height:72px}.nav .wrap{position:relative}}
+/* playable bars: they turn on their vertical axis like blinds and spring back */
+.bars{perspective:1400px}
+.bars>i{--p:0;transform-origin:50% 50%;transition:transform .7s cubic-bezier(.2,.9,.25,1.25);will-change:transform}
+.bars.lit>i::before,.bars>i::before{background:linear-gradient(90deg,transparent 6%,rgba(196,244,216,calc(var(--hl,.08) + var(--p) * .18)) 17%,transparent 32%)}
+.bars>i.flip{transform:rotateY(180deg) !important;transition:transform .42s cubic-bezier(.3,.7,.3,1)}
+.hero{cursor:default}
+.bars.solid{background:#010605}
+.bars.solid>i{background-color:var(--c)}
