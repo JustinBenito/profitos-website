@@ -58,13 +58,16 @@ const rows = [T.slice(0, 4), T.slice(4)];
       s.row.addEventListener('pointerenter', () => (s.target = 0.12));
       s.row.addEventListener('pointerleave', () => (s.target = 1));
     }
+    // track widths are measured once (and on resize), never inside the frame loop, so moving the rows never forces a layout
+    const measure = () => st.forEach((s) => ((s as any).half = s.track.scrollWidth / 2));
+    measure(); addEventListener('resize', measure);
     let on = false, last = 0, raf = 0;
     const tick = (t: number) => {
       const dt = Math.min(0.05, (t - last) / 1000 || 0);
       last = t;
       for (const s of st) {
         s.v += (s.target - s.v) * Math.min(1, dt * 4);
-        const half = s.track.scrollWidth / 2;
+        const half = (s as any).half as number;
         s.x += s.dir * SPEED * s.v * dt;
         if (s.x <= -half) s.x += half;
         if (s.x > 0) s.x -= half;

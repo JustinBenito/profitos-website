@@ -70,7 +70,7 @@
       }
       panel.classList.toggle('focus', beat === 2 || beat === 3);
       const allWon = rows.every((r) => r.classList.contains('is-won'));
-      badge.textContent = allWon ? 'All answered' : missed + ' missed';
+      const bt = allWon ? 'All answered' : missed + ' missed'; if (badge.textContent !== bt) badge.textContent = bt;
       badge.classList.toggle('ok', allWon);
       badge.classList.toggle('zero', !allWon && missed === 0);
       setCost(lost);
@@ -97,11 +97,12 @@
       return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
     };
 
-    let ticking = false;
+    // only redo the scene when its progress actually changed (it sits at 0 or 1 whenever it is off screen)
+    let ticking = false, lastP = -1;
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(() => { ticking = false; render(progress()); });
+      requestAnimationFrame(() => { ticking = false; const p = progress(); if (p === lastP) return; lastP = p; render(p); });
     };
 
     if (reduce) render(1);

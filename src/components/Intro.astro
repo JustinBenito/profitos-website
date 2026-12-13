@@ -1,0 +1,71 @@
+---
+// Logo intro, played once per visit. Minimal: on a dark screen the mark draws itself in a fine line
+// and fills, the wordmark wipes in beside it, then the dark screen itself shrinks into the hero card
+// (same position and corner radius), so the intro lands exactly on the hero.
+// Click, a key, a scroll or "Skip" ends it. Reduced motion and repeat visits skip it
+// (decided by the inline script in Base.astro before the first paint).
+const p1 = 'M2 39 13 9h22c8 0 13 6 11 13l-1 2c-2 6-8 10-14 10H19l4-10h8c2 0 3-1 4-3v-1c0-1-1-2-2-2H20L9 39Z';
+const p2 = 'M30 1h17l-5 15-4-6-11 9h-9l15-12Z';
+---
+<div class="intro" aria-hidden="true">
+  <div class="it-lock">
+    <svg class="it-mk" viewBox="-1 -1 52 42"><path class="it-p1" pathLength="1" d={p1} /><path class="it-p2" pathLength="1" d={p2} /></svg>
+    <span class="it-word"><span class="it-wi">profit<b>OS</b></span></span>
+  </div>
+  <button class="it-skip" type="button">Skip</button>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const root = document.querySelector<HTMLElement>('.intro');
+  const html = document.documentElement;
+  if (root && !html.classList.contains('no-intro')) {
+    // always land on the hero, never a restored scroll position further down
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    scrollTo(0, 0);
+    addEventListener('load', () => { if (!done) scrollTo(0, 0); });
+
+    const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+    const lock = $('.it-lock'), word = $('.it-word'), wi = $('.it-wi');
+    const paths = root.querySelectorAll('.it-mk path');
+
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('pi', '1'); } catch {}
+      html.classList.remove('intro-lock');
+      scrollTo(0, 0);
+      root.remove();
+      removeEventListener('wheel', skip); removeEventListener('touchmove', skip); removeEventListener('keydown', skip);
+    };
+    const heroIn = () => gsap.from('.hero .h-tag, .hero h1 .ln, .hero h1 .mark, .hero .lede, .hero .hero-cta, .h-cue',
+      { opacity: 0, y: 22, duration: 0.9, ease: 'power3.out', stagger: 0.06, clearProps: 'all' });
+
+    gsap.set(word, { width: 0 });
+    gsap.set(paths, { strokeDasharray: 1, strokeDashoffset: 1, fillOpacity: 0 });
+
+    const tl = gsap.timeline({ onComplete: finish, defaults: { ease: 'power3.inOut' } });
+    tl.to(paths, { strokeDashoffset: 0, duration: 1, stagger: 0.12 }, 0.2)
+      .to(paths, { fillOpacity: 1, strokeOpacity: 0, duration: 0.45, ease: 'power2.out' }, 1.05)
+      .to(word, { width: 'auto', duration: 0.9, ease: 'expo.inOut' }, 1.25)
+      .fromTo(wi, { xPercent: -30, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.9, ease: 'expo.out' }, 1.45)
+      .to(lock, { opacity: 0, y: -8, duration: 0.4, ease: 'power2.in' }, 2.55)
+      .add(() => {
+        // the dark screen becomes the hero card
+        const b = document.querySelector('.hero .bars')?.getBoundingClientRect();
+        const rad = getComputedStyle(document.querySelector('.hero .bars') || document.body).borderTopLeftRadius;
+        if (b) gsap.to(root, { clipPath: `inset(${b.top}px ${innerWidth - b.right}px ${Math.max(0, innerHeight - b.bottom)}px ${b.left}px round ${rad})`,
+          duration: 0.8, ease: 'expo.inOut' });
+      }, 2.8)
+      .add(heroIn, 3.3)
+      .to(root, { opacity: 0, duration: 0.45, ease: 'power1.out' }, 3.45)
+      .to($('.it-skip'), { opacity: 0, duration: 0.3 }, 2.55);
+
+    const skip = () => { tl.kill(); heroIn(); gsap.to(root, { opacity: 0, duration: 0.35, onComplete: finish }); };
+    root.addEventListener('click', skip);
+    addEventListener('wheel', skip, { passive: true });
+    addEventListener('touchmove', skip, { passive: true });
+    addEventListener('keydown', skip);
+  } else root?.remove();
+</script>
