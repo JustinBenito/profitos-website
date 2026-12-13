@@ -16,8 +16,6 @@ const leaks=[['First call comes too late','By the time someone calls, the lead h
 ['Coaching by guesswork','Managers can only sample a handful of calls.','Every call checked against your playbook','Scores and coaching notes for every conversation.'],
 ['Big lists never get called','Old enquiries sit untouched in spreadsheets.','AI agents work the list','Voice agents call through lists and surface the warm leads.']];
 $('leaks').innerHTML=leaks.map(l=>`<div class="leak"><div><h3 class="h4">${l[0]}</h3><p>${l[1]}</p></div><div class="fix"><h3 class="h4">${l[2]}</h3><p>${l[3]}</p></div></div>`).join('');
-const fn=[[100,'100 enquiries'],[78,'Called in time'],[64,'Answered'],[52,'Followed up'],[40,'Qualified'],[28,'Visit or meeting'],[18,'Converted']];
-$('funnel').innerHTML=fn.map(f=>`<div style="width:${f[0]}%">${f[1]}</div>`).join('')+'<div class="lost" style="width:100%">Leaked away along the way</div>';
 
 /* journey */
 const J=[{t:'AI voice agent',d:'Engages new leads instantly.',h:'Arun fills a form at 9:41 pm. He gets a call at 9:41 pm.',p:'The AI voice agent calls new leads within seconds, at any hour, and asks your qualifying questions in their language.',ui:`<div class="kv"><span>Lead created</span><b>21:41:06</b></div><div class="kv"><span>AI call started</span><b>21:41:19</b></div><div class="kv"><span>Language</span><b>English</b></div><div class="kv"><span>Questions asked</span><b>Course, budget, timeline</b></div>`},
