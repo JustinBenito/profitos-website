@@ -39,7 +39,7 @@ const wa = waSvg.match(/ d="([^"]+)"/)![1];
       raf = 0;
       cols.forEach((c, n) => {
         const k = Math.max(0, 1 - Math.abs(mid[n] - x) / 280);
-        c.style.transform = k ? `rotateY(${(dir * Math.sin(k * Math.PI / 2) * 62).toFixed(1)}deg)` : '';
+        c.style.transform = k ? `rotateY(${(dir * Math.sin(k * Math.PI / 2) * 22).toFixed(1)}deg)` : '';
         c.style.setProperty('--p', k.toFixed(2));
       });
     };
@@ -54,7 +54,7 @@ const wa = waSvg.match(/ d="([^"]+)"/)![1];
       measure();
       cols.forEach((c, n) => {
         const t = Math.abs(mid[n] - e.clientX) * 0.9;
-        setTimeout(() => { c.classList.add('flip'); setTimeout(() => c.classList.remove('flip'), 420); }, t);
+        setTimeout(() => { c.classList.add('flip'); setTimeout(() => c.classList.remove('flip'), 380); }, t);
       });
     });
   }
