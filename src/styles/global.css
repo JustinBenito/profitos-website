@@ -236,7 +236,8 @@ td.them{color:var(--stone)}
 .plan{--d:0s;position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(40px);transition:opacity .8s ease var(--d),transform 1s cubic-bezier(.2,.7,.1,1) var(--d),box-shadow .35s}
 .pricing.in .plan{opacity:1;transform:none}
 .pricing.done .plan{--d:0s!important}
-.pricing.done .plan:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.pricing.done .plan:not(.pop):hover{transform:translateY(-4px)}
+.pricing.done .plan.pop:hover{transform:translateY(-4px)}
 .plan .badge{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--lime);color:var(--forest)}
 .plan h3{font-size:24px}
 .price{font:500 40px/1 var(--sans);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -844,5 +845,26 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .plan.pop .eb{z-index:2}
 .plan.pop>*:not(.eb){position:relative;z-index:1}
 .eb-off .eb-s{filter:none}
-.plan.pop{animation:ebglow 3.2s ease-in-out infinite}
-@keyframes ebglow{0%,100%{box-shadow:0 30px 70px -30px rgba(0,0,0,.55),0 0 34px -6px rgba(168,226,106,.45)}50%{box-shadow:0 30px 70px -30px rgba(0,0,0,.55),0 0 56px -4px rgba(168,226,106,.7)}}
+/* Growth glow: opacity-only pulse (cheap to animate) */
+.eb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 60px -2px rgba(168,226,106,.75);opacity:.35;animation:ebpulse 3.2s ease-in-out infinite;will-change:opacity}
+@keyframes ebpulse{50%{opacity:1}}
+.eb-s{will-change:filter}
+.plan.pop{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.18),0 30px 70px -30px rgba(0,0,0,.55)}
+/* Pricing cards: machined metal that catches the light */
+@property --ang{syntax:"<angle>";inherits:true;initial-value:200deg}
+.plan:not(.pop){--ang:200deg;isolation:isolate;border:1px solid;border-color:rgba(255,255,255,.7) rgba(0,0,0,.18) rgba(0,0,0,.32) rgba(255,255,255,.35);
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,rgba(0,0,0,.018) 1px 2px,transparent 2px 4px),
+    conic-gradient(from var(--ang) at 50% 135%,#dcdcd8,#fafaf8 9%,#e2e2de 19%,#fff 31%,#d8d8d3 44%,#f4f4f2 56%,#e5e5e1 68%,#fff 80%,#dfdfdb 91%,#dcdcd8),
+    linear-gradient(180deg,#fff,#efefec);
+  background-blend-mode:normal,multiply,normal;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.25),0 2px 3px rgba(0,0,0,.35),0 24px 48px -24px rgba(0,0,0,.75);
+  transition:opacity .8s ease var(--d),transform 1s cubic-bezier(.2,.7,.1,1) var(--d),box-shadow .35s,--ang .7s cubic-bezier(.2,.7,.2,1)}
+.plan:not(.pop)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(240px circle at var(--mx,50%) var(--my,-40%),rgba(255,255,255,.7),rgba(255,255,255,0) 70%);opacity:0;transition:opacity .4s}
+.plan:not(.pop):hover::before{opacity:1}
+.plan:not(.pop)>*{position:relative}
+.pricing.done .plan:not(.pop):hover{box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.25),0 2px 3px rgba(0,0,0,.35),0 34px 60px -26px rgba(0,0,0,.85)}
+.plan:not(.pop) li{border-color:rgba(20,23,20,.12)}
+.plan:not(.pop) .pnote,.plan:not(.pop) .price small{color:#4f534d}
+.plan:not(.pop) .btn.sec{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.12)}
+.plan:not(.pop) .btn.sec:hover{background:var(--ink);box-shadow:none}
