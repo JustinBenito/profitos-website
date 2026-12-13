@@ -1,8 +1,79 @@
+---
+// How it works, as one still hub diagram: lead sources (real logos) on the left, the ProfitOS logo in
+// the middle, and five actions on the right, each a small picture and a short label. The panel is laid
+// out on a 1100x440 grid: the SVG connectors and the HTML items share those coordinates. The only motion
+// is a slow CSS flow along the dotted connectors, towards ProfitOS on the left and out of it on the right.
+import fb from '../../../public/logos/facebook.svg?raw';
+import ig from '../../../public/logos/instagram.svg?raw';
+import ga from '../../../public/logos/googleads.svg?raw';
+import wa from '../../../public/logos/whatsapp.svg?raw';
+const d = (svg: string) => svg.match(/ d="([^"]+)"/)![1];
+
+const sources = [
+  { t: 'Website forms', k: 'web' },
+  { t: 'Facebook', k: 'fb', d: d(fb) },
+  { t: 'Instagram', k: 'ig', d: d(ig) },
+  { t: 'Google Ads', k: 'ga', d: d(ga) },
+  { t: 'Phone calls', k: 'call' },
+];
+const actions = [
+  { t: 'AI calls in 13 seconds', k: 'call' },
+  { t: 'Scores every lead', k: 'score' },
+  { t: 'Picks the right rep', k: 'rep' },
+  { t: 'Follows up on WhatsApp', k: 'wa' },
+  { t: 'Your rep closes', k: 'won' },
+];
+const Y = [60, 140, 220, 300, 380]; // row centres on the 440-high grid
+const H = 440, CX = 550, CR = 78; // CR: half the app tile plus a small gap, where the connectors stop
+const pct = (y: number) => `${(y / H) * 100}%`;
+const phone = 'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z';
+---
 <section class="band" id="journey"><div class="wrap">
-<h2>Follow <span class="acc">one lead</span> from enquiry to conversion.</h2>
-<p class="lede">Every stage runs on its own. Your team steps in where a human closes best.</p>
-<div class="journey">
-<div class="jsteps" role="tablist" aria-label="Journey steps" id="jsteps"></div>
-<div class="jpanel" role="tabpanel" id="jpanel" aria-live="polite"></div>
+<h2>Enquiry to sale. <span class="acc">On autopilot.</span></h2>
+<p class="lede">Every lead lands in one place. ProfitOS does the rest.</p>
+
+<div class="hub">
+  <svg class="hub-lines" viewBox={`0 0 1100 ${H}`} preserveAspectRatio="none" aria-hidden="true">
+    {Y.map((y) => <path d={`M338 ${y} C 440 ${y}, 420 ${H / 2}, ${CX - CR} ${H / 2}`} />)}
+    {Y.map((y) => <path class="out" d={`M${CX + CR} ${H / 2} C 680 ${H / 2}, 660 ${y}, 762 ${y}`} />)}
+  </svg>
+
+  <p class="hub-h hub-h-src"><i></i>Leads come in from</p>
+  <ul class="hub-src">
+    {sources.map((s, i) => (
+      <li style={`top:${pct(Y[i])}`}>
+        <span class={`ic ic-${s.k}`} aria-hidden="true">
+          {s.k === 'web' && <svg viewBox="0 0 24 24" class="st"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3Z" /></svg>}
+          {s.k === 'call' && <svg viewBox="0 0 24 24" class="st"><path d={phone} /></svg>}
+          {s.d && (s.k === 'ig'
+            ? <svg viewBox="0 0 24 24"><defs><linearGradient id="ig-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75" /><stop offset=".35" stop-color="#fa7e1e" /><stop offset=".6" stop-color="#d62976" /><stop offset="1" stop-color="#4f5bd5" /></linearGradient></defs><path fill="url(#ig-g)" d={s.d} /></svg>
+            : <svg viewBox="0 0 24 24"><path d={s.d} /></svg>)}
+        </span>
+        <span class="t">{s.t}</span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="hub-core">
+    <i class="hub-glow" aria-hidden="true"></i>
+    <span class="hub-app"><svg aria-hidden="true"><use href="#mk" /></svg></span>
+    <span class="logo hub-word"><span>profit<b>OS</b></span></span>
+  </div>
+
+  <p class="hub-h hub-h-act"><i></i>ProfitOS takes over</p>
+  <ol class="hub-act">
+    {actions.map((a, i) => (
+      <li style={`top:${pct(Y[i])}`}>
+        <span class={`vis vis-${a.k}`} aria-hidden="true">
+          {a.k === 'call' && <svg viewBox="0 0 24 24" class="st"><path d={phone} /></svg>}
+          {a.k === 'score' && <b>86</b>}
+          {a.k === 'rep' && <img src="/people/rep.webp" alt="" width="56" height="56" loading="lazy" />}
+          {a.k === 'wa' && <svg viewBox="0 0 24 24"><path d={d(wa)} /></svg>}
+          {a.k === 'won' && <svg viewBox="0 0 24 24" class="st"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}
+        </span>
+        <span class="t">{a.t}</span>
+      </li>
+    ))}
+  </ol>
 </div>
 </div></section>

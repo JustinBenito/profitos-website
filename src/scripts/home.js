@@ -1,4 +1,4 @@
-// Interactive parts of the homepage: funnel, leaks, journey tabs, intelligence tabs,
+// Interactive parts of the homepage: leaks list, intelligence tabs,
 // receptionist modes, industries, compare table, pricing toggle and plan finder.
 {
 const $=id=>document.getElementById(id);
@@ -16,18 +16,6 @@ const leaks=[['First call comes too late','By the time someone calls, the lead h
 ['Coaching by guesswork','Managers can only sample a handful of calls.','Every call checked against your playbook','Scores and coaching notes for every conversation.'],
 ['Big lists never get called','Old enquiries sit untouched in spreadsheets.','AI agents work the list','Voice agents call through lists and surface the warm leads.']];
 $('leaks').innerHTML=leaks.map(l=>`<div class="leak"><div><h3 class="h4">${l[0]}</h3><p>${l[1]}</p></div><div class="fix"><h3 class="h4">${l[2]}</h3><p>${l[3]}</p></div></div>`).join('');
-
-/* journey */
-const J=[{t:'AI voice agent',d:'Engages new leads instantly.',h:'Arun fills a form at 9:41 pm. He gets a call at 9:41 pm.',p:'The AI voice agent calls new leads within seconds, at any hour, and asks your qualifying questions in their language.',ui:`<div class="kv"><span>Lead created</span><b>21:41:06</b></div><div class="kv"><span>AI call started</span><b>21:41:19</b></div><div class="kv"><span>Language</span><b>English</b></div><div class="kv"><span>Questions asked</span><b>Course, budget, timeline</b></div>`},
-{t:'Lead qualification',d:'Detects intent and scores the lead.',h:'The AI hears "fees" and "campus visit this week". That is buying intent.',p:'Every call is transcribed and analysed for intent, sentiment, buying signals and objections, then scored.',ui:`<div class="kv"><span>Intent score</span><b>86 / 100</b></div><div class="meter"><i style="width:86%"></i></div><div class="kv"><span>Sentiment</span><b>Positive</b></div><div class="kv"><span>Buying signal</span><b>Asked for visit</b></div><div class="kv"><span>Objection</span><b>Fees, answered</b></div>`},
-{t:'Smart assignment',d:'Routes to the right rep.',h:'Arun goes to Priya, the counsellor for commerce courses.',p:'Leads are routed by rules you set: course, region, language, workload or round robin. Hot leads jump the queue.',ui:`<div class="kv"><span>Rule matched</span><b>Course = B.Com</b></div><div class="kv"><span>Assigned to</span><b>Priya (counsellor)</b></div><div class="kv"><span>Priority</span><b>Hot · call by 10:00</b></div><div class="chips"><span>Round robin</span><span>By region</span><span>By language</span><span>By workload</span></div>`},
-{t:'Automated nurturing',d:'WhatsApp, SMS and calls, on time.',h:'Arun gets the visit details on WhatsApp before he puts his phone down.',p:'Follow-ups trigger from what happened on the call, so nothing waits for someone to remember.',ui:`<ul class="seq"><li><time>Now</time><span>WhatsApp: visit booked, map and checklist</span></li><li><time>Fri 18:00</time><span>WhatsApp reminder with directions</span></li><li><time>Sat 09:00</time><span>SMS: see you at 11</span></li><li><time>Sat 13:00</time><span>Task for Priya: call after the visit</span></li></ul>`},
-{t:'Sales conversion',d:'Your rep closes with full context.',h:'Priya calls on Saturday already knowing everything Arun asked.',p:'Reps walk in with the transcript, summary and next step. Managers see the whole pipeline, and the AI coach scores the call.',ui:`<div class="kv"><span>Stage</span><b>Application submitted</b></div><div class="kv"><span>Touches</span><b>2 calls · 3 messages</b></div><div class="kv"><span>Call score (Priya)</span><b>8.4 / 10</b></div><div class="kv"><span>Next</span><b>Fee payment → Enrolled</b></div>`}];
-let js=0;
-const rJ=()=>{$('jsteps').innerHTML=J.map((s,i)=>`<button role="tab" id="js${i}" aria-selected="${i===js}" aria-controls="jpanel"><h3 class="h4">${s.t}</h3><p>${s.d}</p></button>`).join('');const s=J[js];$('jpanel').innerHTML=`<div class="who">Step ${js+1} of 5 · ${s.t}</div><h3>${s.h}</h3><p>${s.p}</p><div class="jui">${s.ui}</div>`};
-$('jsteps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;js=+b.id.slice(2);rJ();$('js'+js).focus()});
-$('jsteps').addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp'&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();js=(js+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:4))%5;rJ();$('js'+js).focus()});
-rJ();
 
 /* pricing */
 const PL=[{n:'Starter',q:2999,y:2850,f:'For small teams getting started',u:3,x:null,cta:'Get started',href:'https://app.profitos.si/create-workspace',li:['3 users','400 call + 100 AI credits','50,000 leads','1 AI agent · 3 numbers','Email support']},
