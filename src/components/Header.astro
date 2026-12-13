@@ -1,7 +1,7 @@
 <header class="nav"><div class="wrap">
 <a class="logo" href="#top" aria-label="ProfitOS home"><svg><use href="#mk"/></svg><span>profit<b>OS</b></span></a>
 <nav class="links" id="nav-links" aria-label="Main"><a href="#platform">Features</a><a href="#who">Who it's for</a><a href="#journey">How it works</a><a href="#pricing">Pricing</a></nav>
-<a class="btn pri" href="https://cal.com/profitos-ai-crm/demo">Book a demo</a>
+<a class="btn pri bk" href="https://cal.com/profitos-ai-crm/demo">Book a demo</a>
 <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><i></i><i></i></button>
 </div></header>
 
@@ -15,4 +15,23 @@
   btn.addEventListener('click', () => set(!nav.classList.contains('open')));
   nav.querySelectorAll('.links a').forEach((a) => a.addEventListener('click', () => set(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+
+  // Book a demo: calendar ticks 'booked', letters roll, lime fill spreads from the cursor, slight magnetic pull
+  const cal = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="3"/><path d="M2.5 8.5h15M6.5 2.5v3M13.5 2.5v3"/><path class="demo-ck" pathLength="1" d="M7.2 12.8l2 2 3.8-4.2"/></svg>';
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLAnchorElement>('a.bk').forEach((a) => {
+    const label = a.textContent!.trim();
+    a.setAttribute('aria-label', label);
+    const letters = [...label].map((c, i) => { const ch = c === ' ' ? '&nbsp;' : c; return `<i style="--i:${i}"><b>${ch}</b><b>${ch}</b></i>`; }).join('');
+    a.innerHTML = `<span class="demo-fill" aria-hidden="true"></span><span class="demo-ic" aria-hidden="true">${cal}</span><span class="demo-t" aria-hidden="true">${letters}</span>`;
+    const fill = a.querySelector<HTMLElement>('.demo-fill')!;
+    const at = (e: PointerEvent) => { const r = a.getBoundingClientRect(); fill.style.left = e.clientX - r.left + 'px'; fill.style.top = e.clientY - r.top + 'px'; };
+    a.addEventListener('pointerenter', at);
+    a.addEventListener('pointerleave', (e) => { at(e); a.style.transform = ''; });
+    if (fine && !still) {
+      let raf = 0, ex = 0, ey = 0;
+      a.addEventListener('pointermove', (e) => { ex = e.clientX; ey = e.clientY; if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const r = a.getBoundingClientRect(); const dx = (ex - r.left - r.width / 2) / r.width, dy = (ey - r.top - r.height / 2) / r.height; a.style.transform = `translate(${(dx * 6).toFixed(1)}px,${(dy * 5).toFixed(1)}px)`; }); });
+    }
+  });
 </script>
