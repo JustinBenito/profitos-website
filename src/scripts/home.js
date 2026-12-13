@@ -1,5 +1,5 @@
 // Interactive parts of the homepage: leaks list, intelligence tabs,
-// receptionist modes, industries, compare table, pricing toggle and plan finder.
+// receptionist modes, industries, compare table, and pricing toggle.
 {
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,16 +23,9 @@ const PL=[{n:'Starter',q:2999,y:2850,f:'For small teams getting started',u:3,x:n
 {n:'Scale',q:17499,y:16626,f:'For multi-team sales floors',u:5,x:2199,cta:'Choose Scale',href:'https://app.profitos.si/create-workspace',li:['5 users, add more','4,000 call + 1,000 AI credits','5,00,000 leads','10 AI agents · 10 numbers','Zoho two-way sync · audit log']},
 {n:'Enterprise',q:null,f:'Custom limits and a named manager',cta:'Contact sales',href:'https://cal.com/profitos-ai-crm/demo',li:['Custom users','Custom credits','Unlimited leads','Unlimited agents and numbers','2-year audit log']}];
 let yr=false;
-const rP=()=>{$('bq').setAttribute('aria-pressed',!yr);$('by').setAttribute('aria-pressed',yr);$('plans').innerHTML=PL.map(p=>`<div class="plan${p.pop?' pop':''}">${p.pop?'<span class="badge">Most popular</span>':''}<h3>${p.n}</h3><p class="pnote">${p.f}</p><div class="price">${p.q?inr(yr?p.y:p.q):'Custom'}${p.q?'<small> /mo</small>':''}</div><p class="pnote">${p.q?(yr?'Billed yearly':'Billed quarterly')+' · + GST':'Quote for your team'}</p><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul><a class="btn ${p.pop?'pri':'sec'}" href="${p.href}">${p.cta} →</a></div>`).join('');rF()};
+const rP=()=>{$('bq').setAttribute('aria-pressed',!yr);$('by').setAttribute('aria-pressed',yr);$('plans').innerHTML=PL.map(p=>`<div class="plan${p.pop?' pop':''}">${p.pop?'<span class="badge">Most popular</span>':''}<h3>${p.n}</h3><p class="pnote">${p.f}</p><div class="price">${p.q?inr(yr?p.y:p.q):'Custom'}${p.q?'<small> /mo</small>':''}</div><p class="pnote">${p.q?(yr?'Billed yearly':'Billed quarterly')+' · + GST':'Quote for your team'}</p><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul><a class="btn ${p.pop?'pri':'sec'}" href="${p.href}">${p.cta} →</a></div>`).join('')};
 $('bq').onclick=()=>{yr=false;rP()};$('by').onclick=()=>{yr=true;rP()};
 const LM=[['Users included','3','5','5','Custom'],['Extra user / month','—','₹1,299','₹2,199','Custom'],['Monthly credits','400 call + 100 AI','1,000 + 500','4,000 + 1,000','Custom'],['Leads in workspace','50,000','2,00,000','5,00,000','Unlimited'],['AI agents','1','3','10','Unlimited'],['Flows switched on','2','15','50','Unlimited'],['Phone numbers','3','5','10','Unlimited'],['WhatsApp numbers','—','2','5','As agreed'],['Playbooks','—','1','5','Unlimited'],['File storage','5 GB','25 GB','100 GB','As agreed'],['Recordings kept','6 months','1 year','2 years','As agreed'],['Audit log','—','—','1 year','2 years'],['Named account manager','—','—','—','✓']];
 $('limits').innerHTML=LM.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
-const LS=[50000,200000,500000,750000,1000000,1000001],LL=['50,000','2 lakh','5 lakh','7.5 lakh','10 lakh','10 lakh+'];
-const rF=()=>{const u=+$('fu').value,l=LS[+$('fl').value],n=+$('fn').value;$('fuv').textContent=u>=100?'100+':u;$('flv').textContent=LL[+$('fl').value];$('fnv').textContent=n;
-let p=u<=3&&l<=50000&&n<=3?PL[0]:l<=200000&&n<=5?PL[1]:l<=500000&&n<=10?PL[2]:PL[3];
-if(!p.q||u>=100){$('fres').innerHTML=`<p style="color:#b9cec4;margin:0">Recommended</p><div class="big">Enterprise</div><p style="margin-top:12px">Your size needs custom limits. We'll quote on a short call.</p><a class="btn pri" href="https://cal.com/profitos-ai-crm/demo">Contact sales →</a>`;return}
-const base=yr?p.y:p.q,extra=Math.max(0,u-p.u)*(p.x||0),mo=base+extra,months=yr?12:3,pre=mo*months,gst=pre*1.18;
-$('fres').innerHTML=`<p style="color:#b9cec4;margin:0">Recommended</p><div class="big">${p.n}</div><div style="margin-top:16px"><div class="kv"><span>Plan</span><b>${inr(base)} /mo</b></div><div class="kv"><span>${Math.max(0,u-p.u)} extra users</span><b>${inr(extra)} /mo</b></div><div class="kv"><span>${yr?'Yearly':'Quarterly'} bill before GST</span><b>${inr(pre)}</b></div><div class="kv"><span>Incl. 18% GST</span><b style="color:var(--lime)">${(Math.round(gst*100)/100).toLocaleString('en-IN',{style:'currency',currency:'INR'})}</b></div></div>`};
-['fu','fl','fn'].forEach(i=>$(i).addEventListener('input',rF));
 rP();
 }
