@@ -1,22 +1,28 @@
 ---
-// Seven leaks, told as a missed call wall. A pinned scene (src/scripts/missed.js): a week of
-// enquiry calls ring and go unanswered behind a soft blur, four big-ticket buyers in the centre
-// are lost too, then ProfitOS answers every one. Names, values and outcomes are illustrative.
-const calls = [
-  'Arun R.', 'Meera S.', 'Dr. Rao', 'Kavya N.', 'Imran K.', 'Priya M.', 'Rahul J.', 'Sneha P.', 'Vikram S.',
-  'Ananya G.', 'Farhan A.', 'Lakshmi V.', 'Rohit D.', 'Divya K.', 'Suresh B.', 'Neha T.', 'Arjun P.', 'Fatima Z.',
-  'Karan M.', 'Pooja R.', 'Manoj L.', 'Ishita B.', 'Deepak S.', 'Aisha F.', 'Nikhil V.', 'Ritu C.', 'Gautam H.',
-  'Shreya A.', 'Varun T.', 'Zoya M.', 'Harish K.', 'Tanvi D.', 'Sanjay P.', 'Nisha R.', 'Aditya B.', 'Kriti S.',
+// Seven leaks, told as a call log. A pinned scene (src/scripts/missed.js): a week of enquiry
+// calls land in the log, most turn red (missed), the four biggest are marked up with what they
+// were worth, then ProfitOS answers every one. Names, values and outcomes are illustrative.
+// row: name, enquiry, when, kind ('' missed, 'team' picked up by a rep, or a big deal index)
+const rows: [string, string, string, number | string][] = [
+  ['Vikram & Neha Rao', 'Two plots, Sarjapur', '11:32 pm', 0],
+  ['Imran K.', 'Plot enquiry', '10:18 pm', ''],
+  ['Rajesh Mehta', '4BHK villa, Whitefield', '9:47 pm', 1],
+  ['Arun R.', 'BBA admissions', '9:41 pm', 'team'],
+  ['Kavya N.', 'MBA counselling', 'Yesterday', ''],
+  ['Ananya Iyer', '40 MBA seats, corporate', 'Yesterday', 2],
+  ['Sneha P.', '3BHK site visit', 'Thursday', 'team'],
+  ['Arvind Shah', 'Office floor lease', 'Wednesday', 3],
+  ['Divya K.', 'Rent vs buy', 'Tuesday', ''],
+  ['Priya M.', 'IVF consult', 'Monday', ''],
 ];
-const times = ['9:41 pm', '11:05 pm', '7:12 pm', '8:30 pm', '10:18 pm', '6:47 pm', '9:02 pm', '7:55 pm', '8:14 pm', '10:40 pm', '9:27 pm', '6:20 pm'];
-// the four big deals: name, what they wanted, value, time they called, what ProfitOS did
+// big deals: value, who they were, what ProfitOS did instead
 const big = [
-  ['Rajesh Mehta', '4BHK villa, Whitefield', '₹1.2 Cr', '9:47 pm', 'Site visit booked · Sat'],
-  ['Ananya Iyer', 'HR head · 40 MBA seats', '₹48 L', '6:10 pm', 'Proposal sent on WhatsApp'],
-  ['Vikram & Neha Rao', 'Two plots, Sarjapur', '₹86 L', '11:32 pm', 'Call booked · NRI slot'],
-  ['Arvind Shah', 'Office floor, 3-year lease', '₹64 L', '7:58 pm', 'Walkthrough booked · Mon'],
+  ['₹86 L', 'NRI plot buyers', 'Call booked, NRI slot'],
+  ['₹1.2 Cr', 'Villa buyer', 'Site visit booked'],
+  ['₹48 L', 'Corporate batch', 'Proposal on WhatsApp'],
+  ['₹64 L', 'Three-year lease', 'Walkthrough booked'],
 ];
-const initials = (n: string) => n.replace('Dr. ', '').replace(' & ', ' ').split(' ').map((w) => w[0]).join('').slice(0, 2);
+const idx = (k: number) => rows.findIndex((r) => r[3] === k);
 ---
 <section class="band" id="problem"><div class="wrap">
 <h2>Seven <span class="acc">leaks</span> between an enquiry and a sale. One place to fix them.</h2>
@@ -26,40 +32,41 @@ const initials = (n: string) => n.replace('Dr. ', '').replace(' & ', ' ').split(
   <div class="mw-stage">
     <div class="mw-copy">
       <div class="mw-lines">
-        <p class="mw-beat"><span>This week</span>36 buyers called you.</p>
+        <p class="mw-beat"><span>This week</span>Buyers kept calling.</p>
         <p class="mw-beat"><span>Missed</span>Most never got a callback.</p>
         <p class="mw-beat"><span>Your biggest deals</span>Including these four.</p>
         <p class="mw-beat"><span>Lost this week</span>Gone to a competitor.</p>
-        <p class="mw-beat"><span>With ProfitOS</span>Every call answered. <em class="acc">In seconds.</em></p>
+        <p class="mw-beat"><span class="logo mw-logo" aria-label="ProfitOS"><svg><use href="#mk"/></svg><span>profit<b>OS</b></span></span>Every call answered. <em class="acc">In seconds.</em></p>
       </div>
       <p class="mw-cost"><b data-cost>₹0</b><span data-cost-label>walked out the door</span></p>
     </div>
 
-    <div class="mw-wall" aria-hidden="true">
-      <ul class="mw-bg">
-        {calls.map((n, i) => (
-          <li class="mc"><div class="mc-in">
-            <div class="mc-f"><span class="mc-av">{initials(n)}</span><div><b>{n}</b><p class="mc-s"><span class="mc-t">{times[i % times.length]}</span><span class="mc-r" data-why></span></p></div></div>
-            <div class="mc-b"><span class="mc-av">{initials(n)}</span><div><b>{n}</b><p class="mc-s" data-won></p></div></div>
-          </div></li>
-        ))}
-      </ul>
-      <ol class="mw-big">
-        {big.map(([n, e, v, t, w]) => (
-          <li class="bc"><div class="mc-in">
-            <div class="bc-f">
-              <div class="bc-top"><span class="mc-av">{initials(n)}</span><span class="bc-v">{v}</span></div>
-              <p class="bc-e"><b>{n}</b> · {e}</p>
-              <p class="bc-s"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg><span class="bc-t">{t}</span><span class="bc-m">Missed · bought elsewhere</span></p>
-            </div>
-            <div class="bc-b">
-              <div class="bc-top"><span class="mc-av">{initials(n)}</span><span class="bc-v">{v}</span></div>
-              <p class="bc-e"><b>{n}</b> · {e}</p>
-              <p class="bc-s"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg><span>{w}</span></p>
-            </div>
-          </div></li>
-        ))}
-      </ol>
+    <div class="cl-wrap" aria-hidden="true">
+      <img class="ph-img" src="/mockups/hand-phone.png" alt="" width="480" height="617" loading="lazy" decoding="async" />
+      <!-- the phone's screen: x 60-247, y 75-482 of the 480x617 mockup -->
+      <div class="ph-screen"><div class="cl">
+        <div class="cl-bar"><span>9:41</span><i class="cl-island"></i><span class="cl-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg><svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4" /><rect x="2" y="2" width="17" height="9" rx="2" /><rect x="24.5" y="4.5" width="1.6" height="4" rx=".8" opacity=".4" /></svg></span></div>
+        <div class="cl-h"><h4>Recents</h4><span class="cl-badge" data-badge>0 missed</span></div>
+        <ul class="cl-list">
+          {rows.map(([n, e, t, k]) => (
+            <li class={'cl-r' + (typeof k === 'number' ? ' is-big' : '')} data-big={typeof k === 'number' ? k : undefined} data-team={k === 'team' ? '' : undefined}>
+              <span class="cl-i">
+                <svg class="i-in" viewBox="0 0 24 24"><path d="M17 7 7 17M7 9v8h8" /></svg>
+                <svg class="i-ai"><use href="#mk" /></svg>
+              </span>
+              <span class="cl-m"><b>{n}</b><small><span class="s-e">{e}</span><span class="s-a">Answered by rep · 2:14</span><span class="s-w">Answered by ProfitOS · 9s</span></small></span>
+              <span class="cl-t">{t}</span>
+              {typeof k === 'number' && <span class="cl-v">{big[k][0]}</span>}
+            </li>
+          ))}
+        </ul>
+        <i class="cl-home"></i>
+      </div></div>
+      {big.map(([v, who, won], k) => (
+        <p class="cl-n" data-row={idx(k)} data-note={k}>
+          <b>{v}</b><span class="n-lost">{who} · lost</span><span class="n-won">{won}</span>
+        </p>
+      ))}
     </div>
     <p class="mw-hint" data-hint aria-hidden="true">Scroll</p>
   </div>
