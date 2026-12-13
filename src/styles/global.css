@@ -22,14 +22,14 @@ a{text-underline-offset:3px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
 h1,h2,h3,h4{font-family:var(--sans);letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,6.4vw,80px);font-weight:500;max-width:15ch}
-h2{font-size:clamp(32px,4.2vw,52px);font-weight:500;max-width:20ch}
+h2{font-size:clamp(28px,3.2vw,40px);font-weight:500;max-width:24ch;line-height:1.1}
 h3{font-size:22px;font-weight:500}
 .h4{font-size:17px;font-weight:600;letter-spacing:-.01em}
 p{margin:0 0 12px}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
-.lede{font-size:18px;color:var(--stone);max-width:58ch;margin-top:18px}
+.lede{font-size:17px;color:var(--stone);max-width:58ch;margin-top:18px}
 .tag{font:300 15px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--signal-ink);margin-bottom:18px;display:block}
 .dark .tag{color:var(--lime)}
 .hl{color:var(--lime)}
@@ -241,7 +241,7 @@ input[type=range]{width:100%;accent-color:var(--lime);height:32px}
 /* final */
 .final{text-align:left}
 .final .mark{width:72px;height:58px;color:#fff;margin-bottom:28px}
-.final h2{color:#fff;max-width:16ch;font-size:clamp(36px,5.4vw,68px)}
+.final h2{color:#fff;max-width:16ch;font-size:clamp(32px,4.2vw,52px)}
 footer{background:var(--ink);color:#c9ccc6;font-size:15px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px}
 @media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
@@ -262,7 +262,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 
 /* hero headline */
-.hero-copy h1{max-width:none;font-size:clamp(44px,7vw,96px);letter-spacing:-.035em;line-height:1}
+.hero-copy h1{max-width:none;font-size:clamp(38px,5.6vw,72px);letter-spacing:-.035em;line-height:1}
 .hero-copy h1 .ln{display:inline-block}
 .mark{position:relative;display:inline-block;white-space:nowrap}
 .mark svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.26em;overflow:visible;pointer-events:none}
