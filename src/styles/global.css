@@ -553,7 +553,7 @@ h1 .acc,h2 .acc{padding-right:.04em}
 /* call log scene (problem section): a tall track with a pinned stage */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .mw{position:relative;height:400vh;margin-top:24px}
-.mw-stage{position:sticky;top:88px;height:calc(100svh - 112px);min-height:600px;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.6fr);gap:40px;align-items:center}
+.mw-stage{position:sticky;top:88px;height:calc(100svh - 88px);min-height:600px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.6fr);gap:40px;align-items:center}
 .mw-lines{display:grid}
 .mw-beat{grid-area:1/1;margin:0;font-size:clamp(32px,3.3vw,50px);font-weight:600;letter-spacing:-.035em;line-height:1.04;color:var(--ink);opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1),filter .5s ease}
 .mw-beat.on{opacity:1;transform:none;filter:none}
@@ -573,9 +573,11 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .mw-hint.gone{opacity:0}
 
 /* the call log, shown on the screen of a hand-held phone mockup (480x617, screen x60-247 y75-482) */
-.cl-wrap{position:relative;justify-self:center;height:min(100%,760px);aspect-ratio:480/617;transform:translateX(12%)}
-.ph-img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%);mask-image:linear-gradient(180deg,#000 82%,transparent 99%)}
-.ph-screen{position:absolute;left:12.5%;top:12.156%;width:39.17%;height:66.13%;overflow:hidden;border-radius:13.6% / 6.3%;background:#fff;--s:.6}
+/* the mockup is square (2000px source): screen x414-1026 y240-1569, phone centred at 36%, fingers from 11.8%.
+   It is sized from the stage height so the phone fills the frame and the arm runs off the bottom edge. */
+.cl-wrap{--S:min(980px,calc((100svh - 88px) * 1.12));position:relative;align-self:start;justify-self:start;width:var(--S);height:var(--S);margin:calc(var(--S) * -.05) 0 0 calc(50% - var(--S) * .36)}
+.ph-img{position:absolute;inset:0;width:100%;height:100%}
+.ph-screen{position:absolute;left:20.7%;top:12%;width:30.6%;height:66.45%;overflow:hidden;border-radius:14.7% / 6.8%;background:#fff;--s:.6}
 .cl{position:absolute;left:0;top:0;width:330px;height:716px;transform:scale(var(--s));transform-origin:0 0;background:#fff;color:var(--ink)}
 .cl-bar{position:relative;display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 26px 0 34px;font-size:15px;font-weight:600;letter-spacing:-.01em}
 .cl-island{position:absolute;left:50%;top:9px;width:104px;height:30px;margin-left:-52px;border-radius:20px;background:#0b0b0b}
@@ -617,7 +619,7 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .cl-r.is-hot.is-won{background:#edf6f1}
 
 /* side notes to the left of the phone, each joined to its row by a hairline */
-.cl-n{position:absolute;right:calc(100% + 14px);width:170px;margin:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;color:#b4442f;opacity:0;transform:translate(-10px,-50%);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.cl-n{position:absolute;right:calc(88.2% + 14px);width:170px;margin:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;color:#b4442f;opacity:0;transform:translate(-10px,-50%);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
 .cl-n.on{opacity:1;transform:translateY(-50%)}
 .cl-n::before{content:"";position:absolute;top:50%;left:calc(100% + 8px);width:var(--lead,60px);height:1px;background:currentColor;opacity:.45}
 .cl-n::after{content:"";position:absolute;top:50%;left:calc(100% + 6px + var(--lead,60px));width:5px;height:5px;margin-top:-2px;border-radius:50%;background:currentColor}
@@ -634,13 +636,14 @@ h1 .acc,h2 .acc{padding-right:.04em}
   .cl-r.is-hot.is-won .cl-v{color:var(--signal-ink)}
 }
 @media(max-width:1000px){
-  .mw-stage{top:84px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px;align-items:center;padding:8px 0 0}
+  .mw-stage{top:84px;height:calc(100svh - 84px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px;align-items:start;padding:8px 0 0}
+  .cl-wrap{--S:min(720px,calc((100svh - 230px) / .715));margin:calc(var(--S) * -.07) 0 0 calc(50% - var(--S) * .36)}
   .mw-copy{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
   .mw-cost{margin:0;text-align:right}
 }
 @media(max-width:720px){
   .mw{height:360vh;margin-top:16px}
-  .mw-stage{top:136px;height:calc(100svh - 148px);min-height:540px;gap:10px;padding-bottom:0;align-items:start}
+  .mw-stage{top:136px;height:calc(100svh - 136px);min-height:540px;gap:10px;padding-bottom:0}
   .mw-copy{flex-direction:column;align-items:flex-start;gap:10px}
   .mw-beat{font-size:27px}
   .mw-beat span{margin-bottom:8px;font-size:11px}
@@ -648,11 +651,10 @@ h1 .acc,h2 .acc{padding-right:.04em}
   .mw-cost{text-align:left;flex-direction:row;align-items:baseline;gap:8px}
   .mw-cost b{font-size:30px}
   .mw-cost span{font-size:13px}
-  .mw-stage{overflow:hidden}
-  /* centre the phone itself (it sits at 31% of the mockup) and let the hand run off the edge */
-  .cl-wrap{--w:min(480px,calc(100svh - 290px));width:var(--w);height:auto;justify-self:start;margin-left:calc(50% - var(--w) * .3125);transform:none}
+  /* centre the phone itself; the phone has to end above the fold, the arm runs off it */
+  .cl-wrap{--S:min(640px,calc((100svh - 296px) / .715))}
 }
 @media(prefers-reduced-motion:reduce){
   .mw{height:auto}.mw-stage{position:relative;top:0;height:auto;min-height:0;padding:20px 0}.mw-hint{display:none}
-  .mw-beat,.mw-cost,.cl-r,.cl-n{transition:none}.mw-stage{height:760px}
+  .mw-beat,.mw-cost,.cl-r,.cl-n{transition:none}.mw-stage{height:760px}.cl-wrap{--S:780px}
 }

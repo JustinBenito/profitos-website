@@ -82,7 +82,8 @@
     const fit = () => {
       const k = screen.offsetWidth / 330;
       screen.style.setProperty('--s', k);
-      screen.parentElement.style.setProperty('--lead', screen.offsetLeft + 14 + 'px');
+      // the hairline runs from the note (just left of the fingers) to the screen edge
+      screen.parentElement.style.setProperty('--lead', screen.offsetLeft - screen.parentElement.offsetWidth * 0.118 + 6 + 'px');
       notes.forEach((n) => {
         const r = rows[+n.dataset.row];
         n.style.top = screen.offsetTop + (r.offsetTop + r.offsetHeight / 2) * k + 'px';
