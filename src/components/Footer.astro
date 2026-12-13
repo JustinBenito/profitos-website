@@ -6,4 +6,95 @@
 <div><h3 class="h4">Legal</h3><a href="https://profitos.si/terms/">Terms</a><a href="https://profitos.si/privacy/">Privacy</a><a href="https://profitos.si/refunds/">Cancellations &amp; refunds</a></div>
 </div>
 <div class="legal"><span>© 2026 ProfitOS, a product of TealOrca</span><a href="#top" style="display:inline;padding:0">Back to top ↑</a></div>
+<div class="fmark" aria-hidden="true"><canvas></canvas></div>
 </div></footer>
+
+<script>
+  // Halftone wordmark: "profitOS" (Outfit, as in the logo) is drawn off-screen, sampled on a dot grid,
+  // and each dot is sized by how much of its cell the letters cover, with a light ragged shading so it
+  // reads as print halftone. The bottom of the word is cropped by the page edge. Dots grow in when the
+  // footer scrolls into view and swell around the pointer.
+  const box = document.querySelector<HTMLElement>('.fmark');
+  const cv = box?.querySelector('canvas');
+  const ctx = cv?.getContext('2d');
+  if (box && cv && ctx) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const LIME = [168, 226, 106], SIG = [31, 144, 116];
+    const CROP = innerWidth < 600 ? 0.86 : 0.74; // how much of the cap height stays visible
+    type Dot = { x: number; y: number; r: number; c: string; d: number };
+    let dots: Dot[] = [], W = 0, H = 0, g = 6, intro = still ? 1 : 0, t0 = 0, px = -1e4, py = -1e4, raf = 0, shown = false;
+    const hash = (x: number, y: number) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+
+    const build = () => {
+      W = box.clientWidth;
+      if (!W) return;
+      g = W < 600 ? Math.max(3, W / 115) : Math.max(4.5, Math.min(8, W / 160));
+      // lay the word out at a probe size, then scale it to the full width
+      const off = document.createElement('canvas'), o = off.getContext('2d')!;
+      const set = (fs: number, w: number) => (o.font = `${w} ${fs}px Outfit, sans-serif`);
+      set(100, 400); const a = o.measureText('profit').width;
+      set(100, 600); const b = o.measureText('OS').width;
+      const fs = (100 * W) / (a + b) * 0.995;
+      set(fs, 600); const m = o.measureText('OS');
+      const asc = m.actualBoundingBoxAscent, top = fs * 0.06;
+      H = Math.round((asc + top) * CROP + top);
+      off.width = Math.ceil(W); off.height = Math.ceil(H);
+      o.fillStyle = '#000'; o.textBaseline = 'alphabetic';
+      const base = top + asc;
+      set(fs, 400); o.fillText('profit', 0, base);
+      set(fs, 600); o.fillText('OS', (fs * a) / 100, base);
+      const img = o.getImageData(0, 0, off.width, off.height).data;
+      const cov = (cx: number, cy: number) => {
+        let n = 0, k = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const x = Math.round(cx + (dx * g) / 3), y = Math.round(cy + (dy * g) / 3);
+          if (x < 0 || y < 0 || x >= off.width || y >= off.height) continue;
+          n += img[(y * off.width + x) * 4 + 3] / 255; k++;
+        }
+        return k ? n / k : 0;
+      };
+      dots = [];
+      for (let y = g / 2; y < H; y += g) for (let x = g / 2; x < W; x += g) {
+        const c = cov(x, y);
+        if (c < 0.04) continue;
+        const ty = y / H, n = hash(x, y);
+        const shade = (0.38 + 0.62 * Math.pow(ty, 0.7)) * (0.82 + 0.36 * n);
+        const r = Math.min(0.62, 0.5 * Math.sqrt(c) * shade + 0.08) * g;
+        const mix = Math.min(1, Math.max(0, 1 - ty * 1.15));
+        const col = LIME.map((v, i) => Math.round(v + (SIG[i] - v) * mix * 0.85));
+        dots.push({ x, y, r, c: `rgb(${col})`, d: (x / W) * 0.55 + n * 0.2 });
+      }
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw(performance.now());
+    };
+
+    const draw = (now: number) => {
+      if (!still && shown && intro < 1) intro = Math.min(1, (now - t0) / 1600);
+      ctx.clearRect(0, 0, W, H);
+      const R = Math.max(90, W * 0.09);
+      for (const p of dots) {
+        let s = 1;
+        if (intro < 1) { const k = Math.min(1, Math.max(0, (intro - p.d) / 0.25)); s = 1 - Math.pow(1 - k, 3); if (!s) continue; }
+        const dx = p.x - px, dy = p.y - py, q = dx * dx + dy * dy;
+        if (q < R * R) s *= 1 + 0.55 * (1 - Math.sqrt(q) / R);
+        ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, Math.min(p.r * s, g * 0.72), 0, 6.2832); ctx.fill();
+      }
+    };
+    const loop = (now: number) => { draw(now); raf = (intro < 1 || hover) ? requestAnimationFrame(loop) : 0; };
+    let hover = false;
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+
+    if (!still) {
+      box.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; hover = true; kick(); });
+      box.addEventListener('pointerleave', () => { px = py = -1e4; hover = false; kick(); });
+    }
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !shown) { shown = true; t0 = performance.now(); kick(); } }, { threshold: 0.2 }).observe(box);
+    let rt = 0;
+    new ResizeObserver(() => { clearTimeout(rt); rt = window.setTimeout(build, 80); }).observe(box);
+    Promise.all([document.fonts.load('400 100px Outfit'), document.fonts.load('600 100px Outfit')]).then(build, build);
+  }
+</script>
