@@ -520,9 +520,9 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .role-tag{display:inline-block;margin-bottom:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--signal-ink)}
 .role-copy h3{margin:0 0 6px;font-size:24px;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
 .role-copy p{margin:0;font-size:16px;line-height:1.45;color:var(--stone);max-width:30ch;text-wrap:balance}
-.person{position:absolute;top:-14%;left:50%;translate:-50% 0;height:155%;width:auto;max-width:none;
-  transform:translateY(16px);opacity:0;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .7s ease}
-.role.in .person{transform:none;opacity:1}
+.person{position:absolute;top:-14%;left:50%;height:155%;width:auto;max-width:none;
+  transform:translate(-50%,16px);opacity:0;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .7s ease}
+.role.in .person{transform:translate(-50%,0);opacity:1}
 /* one popup pattern for all three: icon tile, label + value, one small visual */
 .w{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;
   border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 10px 24px -14px rgba(4,22,18,.6);
