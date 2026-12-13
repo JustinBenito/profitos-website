@@ -731,12 +731,13 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .iso{margin:28px auto 0;max-width:1240px}
 .iso svg{display:block;width:100%;height:auto;overflow:visible}
 .hub{display:none!important}
-.iso-m{display:none;margin:36px auto 0;max-width:440px}
+.iso-m{display:none;margin:32px auto 0;max-width:520px}
 .iso-m svg{display:block;width:100%;height:auto;overflow:visible}
 @media(max-width:900px){.iso{display:none}.iso-m{display:block}}
-.iso-m .lab-s{fill:var(--stone);font:500 12.5px var(--sans,Inter),sans-serif}
-.iso-m .lab-o{fill:#2b2f2a;font:500 18px var(--sans,Inter),sans-serif;letter-spacing:-.01em;dominant-baseline:middle}
-.iso-m svg .cap{font-size:12px;letter-spacing:.12em}
+.iso-m .lab-m{fill:#2b2f2a;font:500 13.5px var(--sans,Inter),sans-serif;letter-spacing:-.01em}
+.iso-m .name-m{fill:var(--ink);font:400 15px Outfit,sans-serif;letter-spacing:-.03em}
+.iso-m .name-m tspan{font-weight:600}
+.iso-m svg .cap{font-size:10.5px;letter-spacing:.12em}
 .iso-grid path{fill:none;stroke:#e2ded5;stroke-width:1}
 .iso-wire path{fill:none;stroke:#cfcac0;stroke-width:1.6;stroke-linejoin:round}
 .iso-wire .out{stroke:#a9cfc1}
