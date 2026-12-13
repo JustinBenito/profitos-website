@@ -649,10 +649,10 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .hub{--tile:56px;position:relative;margin-top:72px;aspect-ratio:1100/440}
 .hub-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 /* a hairline for each connector, and one short pulse that runs along it: in to ProfitOS, then out */
-.hub-lines path{fill:none;stroke-linecap:round}
-.hub-lines .base{stroke:#dbd7ce;stroke-width:1.3}
-.hub-lines .pulse{stroke-width:2.2;stroke-dasharray:14 200;stroke-dashoffset:14;animation:4s cubic-bezier(.55,0,.35,1) infinite;animation-delay:calc(var(--i) * 70ms)}
-.hub-lines .in{stroke:#8d897f;animation-name:hub-in}
+.hub-lines path,.hub-fan path{fill:none;stroke-linecap:round}
+.hub-lines .base,.hub-fan .base{stroke:#dbd7ce;stroke-width:1.3}
+.hub-lines .pulse,.hub-fan .pulse{stroke-width:2.2;stroke-dasharray:14 200;stroke-dashoffset:14;animation:4s cubic-bezier(.55,0,.35,1) infinite;animation-delay:calc(var(--i) * 70ms)}
+.hub-lines .in,.hub-fan .in{stroke:#8d897f;animation-name:hub-in}
 .hub-lines .out{stroke:var(--signal);animation-name:hub-out}
 @keyframes hub-in{0%{stroke-dashoffset:14;opacity:0}6%{opacity:1}40%{stroke-dashoffset:-100;opacity:1}41%,100%{stroke-dashoffset:-100;opacity:0}}
 @keyframes hub-out{0%,48%{stroke-dashoffset:14;opacity:0}52%{opacity:1}86%{stroke-dashoffset:-100;opacity:1}87%,100%{stroke-dashoffset:-100;opacity:0}}
@@ -689,32 +689,40 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .hub-app{--app:clamp(96px,10.6vw,124px);position:relative;flex:none;display:grid;place-items:center;width:var(--app);height:var(--app);border-radius:28%;background:linear-gradient(160deg,#18503f 0%,#0e382f 55%,#0a2a23 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.05),0 1px 2px rgba(14,56,47,.3),0 24px 44px -18px rgba(14,56,47,.55)}
 .hub-app svg{width:48%;height:40%}
 /* the tile answers each incoming pulse with a soft ring */
+.hub-fan{display:none}
 .hub-app::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 1.5px rgba(31,144,116,.55);opacity:0;animation:hub-beat 4s cubic-bezier(.22,1,.36,1) infinite}
 @keyframes hub-beat{0%,38%{opacity:0;transform:scale(1)}44%{opacity:1;transform:scale(1.04)}72%,100%{opacity:0;transform:scale(1.2)}}
 .hub-word{position:absolute;top:calc(100% + 14px);font-size:17px;color:var(--ink);white-space:nowrap}
 
 @media(max-width:1280px){.hub{--tile:50px}.ic,.vis{border-radius:15px}.ic svg,.vis svg{width:23px;height:23px}.hub .t{font-size:14.5px}.hub-src li,.hub-act li{gap:12px}}
 @media(max-width:900px){
-  /* stacked: the five sources as a row of tiles, then ProfitOS, then the five steps as a matching row */
-  .hub{--tile:54px;aspect-ratio:auto;margin-top:48px;display:flex;flex-direction:column;align-items:center}
+  /* phones and tablets: one compact column. Five logo tiles fan into the ProfitOS icon,
+     a short line runs down, and the steps sit in one grouped list. */
+  .hub{--tile:48px;aspect-ratio:auto;margin:40px auto 0;max-width:440px;display:flex;flex-direction:column;align-items:center}
   .hub-lines{display:none}
-  .hub-h{position:static;margin:0 0 18px;text-align:center}
-  .hub-src,.hub-act{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%;max-width:620px}
-  .hub-src li,.hub-act li{position:static;transform:none;flex-direction:column;gap:10px;white-space:normal;text-align:center}
-  .hub .t{font-size:12.5px;line-height:1.3}
-  .hub-core{position:relative;left:auto;top:auto;transform:none;margin:64px 0 104px}
-  .hub-app{width:104px;height:104px;flex:none}
-  .hub-core::before,.hub-core::after{content:"";position:absolute;left:50%;width:2px;margin-left:-1px;height:34px;border-radius:2px;background:linear-gradient(#dbd7ce,#dbd7ce) no-repeat,var(--c) no-repeat;background-size:100% 100%,100% 0;animation:hub-v 4s cubic-bezier(.55,0,.35,1) infinite}
-  .hub-core::before{--c:linear-gradient(#8d897f,#8d897f);bottom:calc(100% + 14px)}
-  .hub-core::after{--c:linear-gradient(var(--signal),var(--signal));top:calc(100% + 54px);animation-delay:2s}
-}
-@keyframes hub-v{0%{background-size:100% 100%,100% 0;background-position:0 0,0 0}35%{background-size:100% 100%,100% 100%;background-position:0 0,0 0}50%,100%{background-size:100% 100%,100% 0;background-position:0 0,0 100%}}
-@media(max-width:640px){
-  .hub{--tile:50px}
-  .hub-src{gap:4px}
-  .hub-src .t{font-size:11px}
-  .hub-act{grid-template-columns:minmax(0,1fr);max-width:340px;gap:14px}
-  .hub-act li{flex-direction:row;gap:14px;text-align:left}
+  .hub-h{position:static;margin:0 0 14px;text-align:center;font-size:11.5px}
+  .hub-src{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%}
+  .hub-src li{position:static;transform:none;flex-direction:column;gap:8px;white-space:normal;text-align:center}
+  .hub-src .t{font-size:11px;line-height:1.25;color:var(--stone)}
+  .ic{border-radius:14px}.ic svg{width:22px;height:22px}
+  .hub-fan{display:block;width:100%;height:auto;margin:10px 0 8px;overflow:visible}
+  .hub-fan .base{stroke-width:1.8}
+  .hub-fan .pulse{stroke-width:3}
+  .hub-glow{width:220%}
+  .hub-core{position:relative;left:auto;top:auto;transform:none;margin:0 0 0}
+  .hub-app{width:80px;height:80px}
+  .hub-word{display:none}
+  .hub-core::after{content:"";position:absolute;left:50%;top:calc(100% + 8px);width:2px;margin-left:-1px;height:30px;border-radius:2px;background:linear-gradient(var(--signal),var(--signal)) no-repeat,#dbd7ce;background-size:100% 0;animation:hub-v 4s cubic-bezier(.55,0,.35,1) infinite}
+  .hub-h-act{margin-top:52px}
+  .hub-act{display:block;width:100%;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(20,23,20,.07),0 14px 30px -18px rgba(20,23,20,.22);overflow:hidden}
+  .hub-act li{position:relative;left:auto;transform:none;gap:14px;padding:12px 16px;white-space:normal}
+  .hub-act li+li::before{content:"";position:absolute;top:0;left:66px;right:0;height:1px;background:var(--line)}
+  .hub-act .vis{--tile:38px;border-radius:11px;background:var(--paper);box-shadow:none}
+  .hub-act .vis svg{width:19px;height:19px}
+  .vis-wa svg{width:21px;height:21px}
+  .vis-score b{font-size:16px}
   .hub-act .t{font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){.hub-lines .pulse,.hub-app::after,.hub-core::before,.hub-core::after{animation:none}.hub-lines .pulse{opacity:0}}
+@keyframes hub-v{0%,48%{background-size:100% 0;background-position:0 0}66%{background-size:100% 100%;background-position:0 0}84%,100%{background-size:100% 0;background-position:0 100%}}
+@media(max-width:380px){.hub{--tile:44px}.hub-src .t{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){.hub-lines .pulse,.hub-app::after,.hub-core::before,.hub-core::after{animation:none}.hub-lines .pulse,.hub-fan .pulse{opacity:0}}

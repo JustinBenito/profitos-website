@@ -60,6 +60,13 @@ const phone = 'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 
     ))}
   </ul>
 
+  <svg class="hub-fan" viewBox="0 0 500 64" aria-hidden="true">
+    {Y.map((_, i) => {
+      const x = 50 + i * 100, f = `M${x} 0 C ${x} 34, 250 30, 250 64`;
+      return <><path class="base" d={f} /><path class="pulse in" d={f} pathLength="100" style={`--i:${i}`} /></>;
+    })}
+  </svg>
+
   <div class="hub-core">
     <i class="hub-glow" aria-hidden="true"></i>
     <span class="hub-app"><svg aria-hidden="true"><use href="#mk" /></svg></span>
