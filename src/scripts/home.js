@@ -18,12 +18,28 @@ const leaks=[['First call comes too late','By the time someone calls, the lead h
 $('leaks').innerHTML=leaks.map(l=>`<div class="leak"><div><h3 class="h4">${l[0]}</h3><p>${l[1]}</p></div><div class="fix"><h3 class="h4">${l[2]}</h3><p>${l[3]}</p></div></div>`).join('');
 
 /* pricing */
-const PL=[{n:'Starter',q:2999,y:2850,f:'For small teams getting started',u:3,x:null,cta:'Get started',href:'https://app.profitos.si/create-workspace',li:['3 users','400 call + 100 AI credits','50,000 leads','1 AI agent · 3 numbers','Email support']},
-{n:'Growth',q:6499,y:6176,f:'For teams that live on the phone',u:5,x:1299,cta:'Choose Growth',href:'https://app.profitos.si/create-workspace',pop:1,li:['5 users, add more','1,000 call + 500 AI credits','2,00,000 leads','3 AI agents · 5 numbers','2 WhatsApp numbers · 1 playbook']},
-{n:'Scale',q:17499,y:16626,f:'For multi-team sales floors',u:5,x:2199,cta:'Choose Scale',href:'https://app.profitos.si/create-workspace',li:['5 users, add more','4,000 call + 1,000 AI credits','5,00,000 leads','10 AI agents · 10 numbers','Zoho two-way sync · audit log']},
-{n:'Enterprise',q:null,f:'Custom limits and a named manager',cta:'Contact sales',href:'https://cal.com/profitos-ai-crm/demo',li:['Custom users','Custom credits','Unlimited leads','Unlimited agents and numbers','2-year audit log']}];
+const PL=[{n:'Starter',q:2999,y:2850,f:'For small teams getting started with calling and follow-ups.',u:3,cta:'Get started',href:'https://app.profitos.si/create-workspace',li:['3 users','400 call + 100 AI credits','50,000 leads','1 AI agent · 3 numbers','Email support']},
+{n:'Growth',q:6499,y:6176,f:'For teams that live on the phone and want every lead worked.',u:5,cta:'Choose Growth',href:'https://app.profitos.si/create-workspace',pop:1,li:['5 users, add more','1,000 call + 500 AI credits','2,00,000 leads','3 AI agents · 5 numbers','2 WhatsApp numbers · 1 playbook']},
+{n:'Scale',q:17499,y:16626,f:'For multi-team sales floors that need sync and control.',u:5,cta:'Choose Scale',href:'https://app.profitos.si/create-workspace',li:['5 users, add more','4,000 call + 1,000 AI credits','5,00,000 leads','10 AI agents · 10 numbers','Zoho two-way sync · audit log']}];
 let yr=false;
-const rP=()=>{$('bq').setAttribute('aria-pressed',!yr);$('by').setAttribute('aria-pressed',yr);$('plans').innerHTML=PL.map(p=>`<div class="plan${p.pop?' pop':''}">${p.pop?'<span class="badge">Most popular</span>':''}<h3>${p.n}</h3><p class="pnote">${p.f}</p><div class="price">${p.q?inr(yr?p.y:p.q):'Custom'}${p.q?'<small> /mo</small>':''}</div><p class="pnote">${p.q?(yr?'Billed yearly':'Billed quarterly')+' · + GST':'Quote for your team'}</p><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul><a class="btn ${p.pop?'pri':'sec'}" href="${p.href}">${p.cta} →</a></div>`).join('')};
-$('bq').onclick=()=>{yr=false;rP()};$('by').onclick=()=>{yr=true;rP()};
-rP();
+const num=n=>Math.round(n).toLocaleString('en-IN');
+const ENT={n:'Enterprise',f:'Custom limits and a named manager',cta:'Contact sales',href:'https://cal.com/profitos-ai-crm/demo',li:['Custom users','Custom credits','Unlimited leads','Unlimited agents and numbers','2-year audit log']};
+PL[0].f='For small teams getting started';PL[1].f='For teams that live on the phone';PL[2].f='For multi-team sales floors';
+const card=(p,i)=>`<div class="plan${p.pop?" pop":""}" style="--d:${i*.1}s">${p.pop?"<span class=\"badge\">Most popular</span>":""}<h3>${p.n}</h3><p class="pnote">${p.f}</p><div class="price">${p.q?`₹<span class="amt" data-i="${i}">0</span><small> /mo</small>`:"Custom"}</div><p class="pnote">${p.q?"<span class=\"bl\">Billed quarterly</span> · + GST":"Quote for your team"}</p><ul>${p.li.map(l=>`<li>${l}</li>`).join("")}</ul><a class="btn ${p.pop?"pri":"sec"}" href="${p.href}">${p.cta} →</a></div>`;
+$('plans').innerHTML=PL.map(card).join('')+card(ENT,3);
+const tg=document.querySelector('.toggle'),kn=tg.querySelector('.tg-k');
+const knob=()=>{const on=yr?$('by'):$('bq');kn.style.width=on.offsetWidth+'px';kn.style.transform=`translateX(${on.offsetLeft-4}px)`};
+const tween=(el,from,to,fmt,d=600)=>{if(reduce||from===to||d<=0){el.textContent=fmt(to);return}const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const cur=p=>yr?p.y:p.q;let shown=false;
+const rP=(from,d)=>{$('bq').setAttribute('aria-pressed',!yr);$('by').setAttribute('aria-pressed',yr);knob();
+document.querySelectorAll('#plans .amt[data-i]').forEach(el=>{const p=PL[el.dataset.i];tween(el,from?from(p):cur(p),cur(p),num,d)});
+document.querySelectorAll('#plans .pu-v').forEach(el=>{const p=PL[el.dataset.i];tween(el,(from?from(p):cur(p))/p.u,cur(p)/p.u,v=>'₹'+num(v),d)});
+document.querySelectorAll('#plans .was-v').forEach(el=>{el.textContent=yr?'₹'+num(PL[el.dataset.i].q):''});
+document.querySelectorAll('#plans .bl').forEach(el=>el.textContent=yr?'Billed yearly':'Billed quarterly')};
+$('bq').onclick=()=>{if(!yr)return;yr=false;rP(p=>p.y)};$('by').onclick=()=>{if(yr)return;yr=true;rP(p=>p.q)};
+addEventListener('resize',knob);document.fonts&&document.fonts.ready.then(knob);
+const sec=$('pricing');
+const show=()=>{if(shown)return;shown=true;sec.classList.add('in');setTimeout(()=>sec.classList.add('done'),1700);setTimeout(()=>rP(()=>0,1400),250)};
+if(reduce||!('IntersectionObserver' in window)){sec.classList.add('in','done');shown=true;rP()}else{rP(()=>0,0);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){show();io.disconnect()}},{threshold:.2});io.observe($('plans'))}
+document.querySelectorAll('#plans .plan').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 }
