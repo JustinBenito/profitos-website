@@ -345,7 +345,7 @@ h1 .acc,h2 .acc{padding-right:.04em}
 /* key features: bento on a light band, the green lives inside the cards */
 .feat{background:var(--paper)}
 .bento-head{text-align:center;max-width:860px;margin:0 auto}
-.bento-head .lede{margin-inline:auto}
+.bento-head h2,.bento-head .lede{margin-inline:auto}
 .feat .acc{color:var(--signal-ink)}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:56px}
 .tile{position:relative;border-radius:24px;padding:32px 32px 0;color:#fff;display:flex;flex-direction:column;gap:28px;height:420px;background:var(--forest);box-shadow:0 1px 2px rgba(14,56,47,.12),0 24px 48px -24px rgba(14,56,47,.45)}
