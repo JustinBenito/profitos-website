@@ -774,19 +774,27 @@ h1 .acc,h2 .acc{padding-right:.04em}
 :is(.iso,.iso-m) .name{fill:var(--ink);font:400 24px Outfit,sans-serif;letter-spacing:-.03em}
 :is(.iso,.iso-m) .name tspan{font-weight:600}
 
-/* testimonials: an endless horizontal strip of masonry columns, faded at both edges */
-.tm{margin-top:44px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.tm-track{display:flex;width:max-content;animation:tm-run 70s linear infinite}
-.tm:hover .tm-track{animation-play-state:paused}
-.tm-set{display:flex;gap:18px;padding-right:18px}
-.tm-col{display:flex;flex-direction:column;gap:18px;width:340px}
-.tm-col:nth-child(even){padding-top:46px}
-.tm-card{margin:0;padding:24px 24px 20px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 18px 36px -28px rgba(20,23,20,.3)}
-.tm-card blockquote{margin:0;font-size:15.5px;line-height:1.6;color:#3d413c}
-.tm-card figcaption{display:flex;align-items:center;gap:12px;margin-top:20px}
-.tm-av{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--forest);font-size:13px;font-weight:600}
-.tm-card b{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}
-.tm-card small{display:block;font-size:12.5px;color:var(--stone)}
-@keyframes tm-run{to{transform:translateX(-50%)}}
-@media(max-width:720px){.tm-col{width:280px}.tm-card{padding:20px}.tm-card blockquote{font-size:14.5px}.tm-track{animation-duration:55s}}
-@media(prefers-reduced-motion:reduce){.tm{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tm-track{animation:none}.tm-set[aria-hidden]{display:none}}
+/* testimonials, after the "testimonials-3" design: three stepped cards in a hairline drafting frame */
+.tq-eye{margin:0 0 12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--signal-ink)}
+.tq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:64px 0 calc(2 * 48px)}
+.tq-card{position:relative;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:32px 32px 26px;background:var(--card);box-shadow:0 1px 2px rgba(20,23,20,.04);transform:translateY(calc(var(--i) * 48px));transition:background .3s}
+.tq-card:hover{background:#fff}
+/* hairlines that run 16px past each corner */
+.tq-v,.tq-h{position:absolute;background:var(--line);pointer-events:none}
+.tq-v{top:-16px;bottom:-16px;width:1px}.tq-v.l{left:-1px}.tq-v.r{right:-1px}
+.tq-h{left:-16px;right:-16px;height:1px}.tq-h.t{top:-1px}.tq-h.b{bottom:-1px}
+.tq-plus{position:absolute;top:-1px;left:-1px;z-index:1;width:15px;height:15px;transform:translate(-50%,-50%);fill:none;stroke:var(--stone);stroke-width:1.4;stroke-linecap:round}
+.tq-card blockquote{margin:0;display:flex;gap:16px}
+.tq-mark{flex:none;width:24px;height:24px;fill:none;stroke:#a3a69f;stroke-width:1;stroke-linejoin:round}
+.tq-card blockquote p{margin:0;font-size:16px;line-height:1.65;color:var(--stone)}
+.tq-card figcaption{display:flex;align-items:center;gap:12px}
+.tq-av{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--mint);color:var(--forest);font-size:14px;font-weight:600;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--line);transition:box-shadow .3s}
+.tq-card:hover .tq-av{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(31,144,116,.45)}
+.tq-av img{width:100%;height:100%;object-fit:cover}
+.tq-card cite{display:block;font-style:normal;font-size:14.5px;font-weight:600;color:var(--ink)}
+.tq-card small{display:block;font-size:12.5px;color:var(--stone)}
+.tq-card small span{color:#3d413c}
+@media(max-width:900px){
+  .tq{grid-template-columns:minmax(0,1fr);gap:40px;max-width:560px;margin:48px 0 16px}
+  .tq-card{transform:none;padding:28px 26px 22px}
+}

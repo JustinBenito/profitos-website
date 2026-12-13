@@ -1,43 +1,39 @@
 ---
-// Testimonials: a slow, endless horizontal strip of masonry columns (two cards each), fading out at both
-// edges. The strip is rendered twice so the CSS loop is seamless; hovering pauses it, and with reduced
-// motion it becomes a plain horizontal scroller.
+// Testimonials, after the "testimonials-3" design: three cards in a row, each stepped a little lower
+// than the last, framed by hairlines that run past the corners like a drafting grid, with a small "+"
+// where the top-left lines cross. Each card has a quote mark, the quote, and a ringed avatar with the
+// person's name, role and company. Rebuilt in Astro and the site's own CSS (no React or Tailwind).
 //
-// PLACEHOLDER CONTENT: every quote, name and role below is a stand-in for layout only. Replace them with
-// real customer quotes (with permission) before this goes live on profitos.si.
-const T = [
-  { q: 'Every enquiry from our ads now gets a call in seconds, even at night. Our counsellors start the day with a list of leads that are already qualified.', n: 'Customer name', r: 'Admissions head · Institute, City' },
-  { q: 'We stopped losing walk-in enquiries to missed calls. The AI picks up, books the visit and sends the location on WhatsApp.', n: 'Customer name', r: 'Sales manager · Real estate, City' },
-  { q: 'I can finally see which rep is following up and which leads are slipping, without asking anyone for a sheet.', n: 'Customer name', r: 'Founder · Company, City' },
-  { q: 'Call scores and summaries mean I coach on real calls, not guesses. New reps ramp up much faster.', n: 'Customer name', r: 'Team lead · Company, City' },
-  { q: 'We replaced a dialler, a WhatsApp tool and a spreadsheet CRM with one login. The team actually uses it.', n: 'Customer name', r: 'Operations · Clinic chain, City' },
-  { q: 'Old enquiries we had given up on came back to life when the AI agent worked through the list for us.', n: 'Customer name', r: 'Growth lead · Company, City' },
-  { q: 'Setup took an afternoon. Our numbers, our WhatsApp templates and our pipeline stages, all in one place.', n: 'Customer name', r: 'Business owner · Company, City' },
-  { q: 'Follow-ups go out on time now. Nobody has to remember to send the brochure or the reminder.', n: 'Customer name', r: 'Counsellor · Institute, City' },
+// PLACEHOLDER CONTENT: every quote, name, role and company below is a stand-in for layout only. Replace
+// them with real customer quotes (with permission) before this goes live on profitos.si. Add `img` with a
+// photo path to show a photo; without one the avatar shows the person's initial.
+type T = { q: string; n: string; r: string; c: string; img?: string };
+const T: T[] = [
+  { q: 'Every enquiry from our ads now gets a call in seconds, even at night. Our counsellors start the day with a list of leads that are already qualified.', n: 'Customer name', r: 'Admissions head', c: 'Institute, City' },
+  { q: 'We stopped losing walk-in enquiries to missed calls. The AI picks up, books the visit and sends the location on WhatsApp.', n: 'Customer name', r: 'Sales manager', c: 'Real estate, City' },
+  { q: 'I can finally see which rep is following up and which leads are slipping, without asking anyone for a spreadsheet.', n: 'Customer name', r: 'Founder', c: 'Company, City' },
 ];
-const cols = [[0, 1], [2, 3], [4, 5], [6, 7]].map((c) => c.map((i) => T[i]));
-const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
 ---
 <section class="band" id="stories"><div class="wrap">
+<p class="eyebrow tq-eye">Testimonials</p>
 <h2>Sales teams that stopped <span class="acc">missing calls.</span></h2>
 <p class="lede">What changes when every lead gets answered, followed up and tracked.</p>
+
+<div class="tq">
+  {T.map((t, i) => (
+    <figure class="tq-card" style={`--i:${i}`}>
+      <i class="tq-v l" aria-hidden="true"></i><i class="tq-v r" aria-hidden="true"></i>
+      <i class="tq-h t" aria-hidden="true"></i><i class="tq-h b" aria-hidden="true"></i>
+      <svg class="tq-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
+      <blockquote>
+        <svg class="tq-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" /><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" /></svg>
+        <p>{t.q}</p>
+      </blockquote>
+      <figcaption>
+        <span class="tq-av">{t.img ? <img src={t.img} alt={`${t.n}'s profile picture`} width="40" height="40" loading="lazy" /> : t.n.charAt(0)}</span>
+        <span><cite>{t.n}</cite><small>{t.r}, <span>{t.c}</span></small></span>
+      </figcaption>
+    </figure>
+  ))}
 </div>
-<div class="tm" aria-label="What customers say">
-  <div class="tm-track">
-    {[0, 1].map((copy) => (
-      <div class="tm-set" aria-hidden={copy ? 'true' : undefined}>
-        {cols.map((col) => (
-          <div class="tm-col">
-            {col.map((t) => (
-              <figure class="tm-card">
-                <blockquote>{t.q}</blockquote>
-                <figcaption><span class="tm-av" aria-hidden="true">{initials(t.n)}</span><span><b>{t.n}</b><small>{t.r}</small></span></figcaption>
-              </figure>
-            ))}
-          </div>
-        ))}
-      </div>
-    ))}
-  </div>
-</div>
-</section>
+</div></section>
