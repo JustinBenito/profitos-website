@@ -2,7 +2,7 @@
 // How it works, as one still hub diagram: lead sources (real logos) on the left, the ProfitOS logo in
 // the middle, and five actions on the right, each a small picture and a short label. The panel is laid
 // out on a 1100x440 grid: the SVG connectors and the HTML items share those coordinates. The only motion
-// is a slow CSS flow along the dotted connectors, towards ProfitOS on the left and out of it on the right.
+// is CSS: a short light pulse runs along each connector into ProfitOS, the tile answers, then pulses run out.
 import fb from '../../../public/logos/facebook.svg?raw';
 import ig from '../../../public/logos/instagram.svg?raw';
 import ga from '../../../public/logos/googleads.svg?raw';
@@ -33,12 +33,18 @@ const phone = 'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 
 <p class="lede">Every lead lands in one place. ProfitOS does the rest.</p>
 
 <div class="hub">
-  <svg class="hub-lines" viewBox={`0 0 1100 ${H}`} preserveAspectRatio="none" aria-hidden="true">
-    {Y.map((y) => <path d={`M338 ${y} C 440 ${y}, 420 ${H / 2}, ${CX - CR} ${H / 2}`} />)}
-    {Y.map((y) => <path class="out" d={`M${CX + CR} ${H / 2} C 680 ${H / 2}, 660 ${y}, 762 ${y}`} />)}
+  <svg class="hub-lines" viewBox={`0 0 1100 ${H}`} aria-hidden="true">
+    {Y.map((y, i) => {
+      const dIn = `M338 ${y} C 440 ${y}, 420 ${H / 2}, ${CX - CR} ${H / 2}`;
+      const dOut = `M${CX + CR} ${H / 2} C 680 ${H / 2}, 660 ${y}, 762 ${y}`;
+      return <>
+        <path class="base" d={dIn} /><path class="pulse in" d={dIn} pathLength="100" style={`--i:${i}`} />
+        <path class="base" d={dOut} /><path class="pulse out" d={dOut} pathLength="100" style={`--i:${i}`} />
+      </>;
+    })}
   </svg>
 
-  <p class="hub-h hub-h-src"><i></i>Leads come in from</p>
+  <p class="hub-h hub-h-src">Leads come in from</p>
   <ul class="hub-src">
     {sources.map((s, i) => (
       <li style={`top:${pct(Y[i])}`}>
@@ -60,7 +66,7 @@ const phone = 'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 
     <span class="logo hub-word"><span>profit<b>OS</b></span></span>
   </div>
 
-  <p class="hub-h hub-h-act"><i></i>ProfitOS takes over</p>
+  <p class="hub-h hub-h-act">ProfitOS takes over</p>
   <ol class="hub-act">
     {actions.map((a, i) => (
       <li style={`top:${pct(Y[i])}`}>
