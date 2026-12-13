@@ -29,9 +29,9 @@ const box = (X: number, Y: number, w: number, h: number) => {
 const sc = (a: number[], b: number[]) => { const m = (b[0] - a[0]) / 2; return `M${a[0]} ${a[1]} C${a[0] + m} ${a[1]}, ${b[0] - m} ${b[1]}, ${b[0]} ${b[1]}`; };
 
 const ROWS = [-176, -88, 0, 88, 176];
-const COL = 150; // columns' screen x
+const COL = 182; // columns' screen x
 const TW = 36, TH = 8; // tile footprint and thickness
-const BW = 88, BH = 42; // the ProfitOS block
+const BW = 80, BH = 38; // the ProfitOS block
 const DUR = 5;
 const kt = (...t: number[]) => t.map((v) => +v.toFixed(3)).join(';');
 const port = (side: number, i: number) => { const f = (i - 2) * 0.16, w = BW * S; return [+(side * (w - Math.abs(f) * w)).toFixed(1), +(f * BW * C).toFixed(1)]; };
@@ -63,10 +63,10 @@ const line = (a: number[], b: number[]) => `M${iso(a[0], a[1]).join(' ')} L${iso
 const labY = (Y: number) => Y + TW * C + 22; // first label line under a tile
 ---
 <div class="iso-m" role="img" aria-label="Leads from website forms, Facebook, Instagram, Google Ads and phone calls flow into ProfitOS. ProfitOS calls each lead in 13 seconds, scores it, picks the right rep, follows up on WhatsApp, and your rep closes the sale.">
-  <svg viewBox="-212 -262 424 500" aria-hidden="true">
+  <svg viewBox="-244 -262 488 500" aria-hidden="true">
     <defs>
       <radialGradient id="iso-fade-m"><stop offset=".35" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
-      <mask id="iso-mask-m"><ellipse cx="0" cy="0" rx="230" ry="260" fill="url(#iso-fade-m)" /></mask>
+      <mask id="iso-mask-m"><ellipse cx="0" cy="0" rx="270" ry="260" fill="url(#iso-fade-m)" /></mask>
       <linearGradient id="iso-top-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c5a48" /><stop offset="1" stop-color="#0e382f" /></linearGradient>
       <linearGradient id="iso-ig-m" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75" /><stop offset=".35" stop-color="#fa7e1e" /><stop offset=".6" stop-color="#d62976" /><stop offset="1" stop-color="#4f5bd5" /></linearGradient>
       <filter id="iso-blur-m" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" /></filter>

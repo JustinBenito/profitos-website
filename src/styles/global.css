@@ -769,10 +769,11 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .iso{margin:28px auto 0;max-width:1240px}
 .iso svg{display:block;width:100%;height:auto;overflow:visible}
 .hub{display:none!important}
-.iso-m{display:none;margin:32px auto 0;max-width:520px}
+.iso-m{display:none;margin:32px auto 0;max-width:680px}
+@media(max-width:600px){.iso-m{margin-inline:calc(-1 * max(5vw,16px));max-width:none}}
 .iso-m svg{display:block;width:100%;height:auto;overflow:visible}
 @media(max-width:900px){.iso{display:none}.iso-m{display:block}}
-.iso-m .lab-m{fill:#2b2f2a;font:500 13.5px var(--sans,Inter),sans-serif;letter-spacing:-.01em}
+.iso-m .lab-m{fill:#2b2f2a;font:500 15px var(--sans,Inter),sans-serif;letter-spacing:-.01em}
 .iso-m .name-m{fill:var(--ink);font:400 15px Outfit,sans-serif;letter-spacing:-.03em}
 .iso-m .name-m tspan{font-weight:600}
 .iso-m svg .cap{font-size:10.5px;letter-spacing:.12em}
