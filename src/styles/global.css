@@ -868,3 +868,5 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .plan:not(.pop) .pnote,.plan:not(.pop) .price small{color:#4f534d}
 .plan:not(.pop) .btn.sec{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.12)}
 .plan:not(.pop) .btn.sec:hover{background:var(--ink);box-shadow:none}
+.plan .p-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
+.plan .p-top .badge{align-self:center;flex:none}
