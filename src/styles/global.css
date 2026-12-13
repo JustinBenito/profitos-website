@@ -892,3 +892,36 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .btn.bk:hover::after{animation-play-state:paused;opacity:0}
 @keyframes demoshine{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){.demo-t b,.demo-fill,.demo-ic{transition:none}}
+/* Landing: full screen of green glass bars. A wave of light runs across the bars (opacity only),
+   and a soft glow drifts behind them (transform only), so it stays smooth. */
+.hero{position:relative;isolation:isolate;overflow:visible;margin-top:-76px;min-height:100svh;padding-top:calc(76px + clamp(40px,9vh,112px));padding-bottom:clamp(20px,3vh,36px);display:flex;flex-direction:column;background:var(--paper)}
+.hero>.wrap{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;width:100%}
+.hero .hero-copy{flex:1;justify-content:center}
+.bars{position:absolute;inset:10px clamp(10px,1.2vw,18px) clamp(10px,1.2vw,18px);z-index:-1;display:flex;overflow:hidden;border-radius:clamp(20px,2.2vw,32px);background:linear-gradient(90deg,#020c09 0%,#061d16 14%,#0f3a2c 28%,#1d5a44 40%,#123f30 52%,#082419 64%,#113629 78%,#051811 90%,#020a07 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 60px -30px rgba(4,30,22,.45)}
+.bars::before{content:"";position:absolute;inset:0 -40%;background:radial-gradient(22% 55% at 36% 30%,rgba(120,200,160,.30),transparent 70%),radial-gradient(18% 50% at 66% 70%,rgba(168,226,106,.10),transparent 70%);animation:bardrift 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes bardrift{to{transform:translateX(-22%)}}
+.bars i{flex:var(--w) 1 0;position:relative;background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 22%,rgba(0,0,0,0) 50%,rgba(0,0,0,.38));box-shadow:inset 1px 0 0 rgba(255,255,255,.07)}
+.bars i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(150,225,185,0),rgba(150,225,185,.16) 40%,rgba(150,225,185,.02));opacity:0;animation:barlight 7.5s ease-in-out infinite;animation-delay:calc(var(--i) * .24s)}
+@keyframes barlight{0%,100%{opacity:0}38%{opacity:1}72%{opacity:0}}
+.bars::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 40% at 50% 0%,rgba(168,226,106,.10),transparent 70%),radial-gradient(56% 42% at 50% 46%,rgba(2,12,9,.55),transparent 75%),linear-gradient(180deg,rgba(2,10,8,.35),transparent 28%,transparent 60%,rgba(3,16,12,.5) 82%,rgba(3,18,13,.82) 100%),radial-gradient(56% 42% at 50% 44%,rgba(5,30,22,.5),transparent 75%),linear-gradient(180deg,rgba(5,26,20,.3),transparent 28%,transparent 72%,rgba(5,26,20,.45)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hero .tag{color:#9fcfb5;font-weight:400;letter-spacing:.2em}
+.hero h1 .ln{color:#f4faf6;background:linear-gradient(180deg,#ffffff 20%,#c3ded0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 .acc{background:linear-gradient(180deg,#e9f8ee 10%,#9fd6b4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .mark path{stroke:rgba(168,226,106,.75)}
+.hero .lede{color:rgba(206,228,216,.78)}
+.hero .btn.bk{background:#e9f3ed;color:var(--forest);--fill:var(--lime);--ink2:var(--forest);box-shadow:0 0 0 1px rgba(255,255,255,.25),0 12px 30px -12px rgba(150,220,180,.45)}
+.hero .btn.bk:hover{background:#e9f3ed}
+.hero .tlink{color:#fff}.hero .tlink:hover{color:var(--lime)}
+.h-cue{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.04);transition:background .3s,border-color .3s}
+.h-cue svg{width:22px;height:22px;fill:none;stroke:#dcebe3;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.h-cue path{animation:cuebob 1.8s ease-in-out infinite}
+.h-cue:hover{background:var(--lime);border-color:var(--lime)}.h-cue:hover svg{stroke:var(--forest)}
+@keyframes cuebob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media(max-width:900px){.hero{margin-top:-72px;padding-top:calc(72px + 48px)}.h-cue{display:none}}
+@media(max-width:640px){.bars i:nth-child(n+11){display:none}}
+@media(prefers-reduced-motion:reduce){.bars::before,.bars i::after,.h-cue path{animation:none}}
+
+.h-tag{display:inline-flex;align-items:center;gap:.5em;flex-wrap:wrap;justify-content:center}
+.h-tag .ti{display:inline-grid;place-items:center;width:2.15em;height:2.15em;border-radius:30%;background:linear-gradient(180deg,#ffffff,#eef2ef);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.35),0 6px 14px -4px rgba(0,0,0,.45);vertical-align:middle}
+.h-tag .ti svg{width:1.3em;height:1.3em}
+.h-tag .ti-call{transform:rotate(-6deg)}.h-tag .ti-wa{transform:rotate(6deg)}

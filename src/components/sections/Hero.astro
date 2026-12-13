@@ -1,49 +1,19 @@
 ---
-// Landing. The stage is a live demo: pick an industry and watch the AI work one lead,
-// from the first message to a booked next step. Content lives in src/scripts/hero.js.
-const icon = {
-  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
-  replay: '<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-};
+import waSvg from '../../../public/logos/whatsapp.svg?raw';
+const wa = waSvg.match(/ d="([^"]+)"/)![1];
+// Landing: one full screen of green glass bars, with a slow wave of light moving across them.
+// The bars are plain divs; the light is an opacity pulse per bar, so it stays cheap to animate.
 ---
-<section class="band hero" aria-labelledby="hero-title"><div class="wrap">
+<section class="band hero dark" aria-labelledby="hero-title">
+<div class="bars" aria-hidden="true"><i style="--w:1.1;--i:0"></i><i style="--w:0.8;--i:1"></i><i style="--w:1.3;--i:2"></i><i style="--w:0.9;--i:3"></i><i style="--w:1;--i:4"></i><i style="--w:1.5;--i:5"></i><i style="--w:0.85;--i:6"></i><i style="--w:1.2;--i:7"></i><i style="--w:1;--i:8"></i><i style="--w:0.75;--i:9"></i><i style="--w:1.35;--i:10"></i><i style="--w:0.95;--i:11"></i><i style="--w:1.15;--i:12"></i><i style="--w:0.8;--i:13"></i><i style="--w:1.25;--i:14"></i><i style="--w:1;--i:15"></i><i style="--w:0.9;--i:16"></i><i style="--w:1.3;--i:17"></i></div>
+<div class="wrap">
 <div class="hero-copy">
-<span class="tag">[ AI CRM for calling &amp; WhatsApp teams ]</span>
+<span class="tag h-tag">[ AI CRM for <span class="ti ti-call" role="img" aria-label="calling"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ti-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fc48f" /><stop offset="1" stop-color="#167058" /></linearGradient></defs><path fill="url(#ti-g)" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" /></svg></span> &amp; <span class="ti ti-wa" role="img" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d={wa} /></svg></span> teams ]</span>
 <h1 id="hero-title"><span class="ln">Turn every conversation</span> <span class="ln">into <span class="mark acc">profit.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17C60 8 140 5 296 12" /></svg></span></span></h1>
 <p class="lede">Every lead answered, qualified and followed up by AI, so your team only talks to buyers.</p>
-<div class="hero-cta"><a class="btn pri bk" href="https://cal.com/profitos-ai-crm/demo">Book a demo</a><a class="tlink" href="#demo">Watch it work ↓</a></div>
+<div class="hero-cta"><a class="btn pri bk" href="https://cal.com/profitos-ai-crm/demo">Book a demo</a><a class="tlink" href="#journey">See how it works ↓</a></div>
 </div>
 
-<div class="stage grain" id="demo">
-<div class="demo" data-demo>
-  <div class="demo-bar">
-    <p class="night"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon.moon} /><time id="d-clock">9:41 pm</time><span>Your team is offline. ProfitOS is on.</span></p>
-    <div class="d-tabs" role="tablist" aria-label="Pick an industry" id="d-tabs"></div>
-    <button class="d-replay" type="button" id="d-replay" aria-label="Replay the conversation"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon.replay} /></button>
-  </div>
-
-  <div class="demo-grid">
-    <div class="convo" aria-live="polite">
-      <div class="convo-head">
-        <span class="chan" id="d-chan"></span>
-        <div><b id="d-title"></b><small id="d-sub"></small></div>
-        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      </div>
-      <ol class="msgs" id="d-msgs"></ol>
-    </div>
-
-    <div class="crm">
-      <div class="crm-head"><span class="av" id="d-av"></span><div><b id="d-name"></b><small id="d-src"></small></div><span class="score-badge" id="d-badge">New</span></div>
-      <dl class="fields" id="d-fields"></dl>
-      <div class="score"><span>Lead score</span><div class="meter"><i id="d-meter"></i></div><b id="d-score">0</b></div>
-      <ul class="outcome" id="d-out"></ul>
-    </div>
-  </div>
-</div>
-<p class="sample">Sample conversations, for illustration.</p>
-</div>
+<a class="h-cue" href="#problem" aria-label="Scroll to the next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
 </div></section>
 
-<script>
-  import '../../scripts/hero.js';
-</script>
