@@ -1,0 +1,144 @@
+---
+// How it works, phones and tablets: the same isometric scene as IsoFlow.astro, turned portrait so it
+// reads top to bottom. A row of five source tiles feeds down into the ProfitOS block; a spine on the left
+// carries the flow out to five outcome tiles listed underneath, each with an upright label.
+// Same 5s loop as desktop: dots in, the block pulses, dots out, each outcome lights up on arrival.
+// Gradient, mask and filter ids end in -m so they never collide with the desktop scene's.
+import fb from '../../public/logos/facebook.svg?raw';
+import ig from '../../public/logos/instagram.svg?raw';
+import ga from '../../public/logos/googleads.svg?raw';
+import wa from '../../public/logos/whatsapp.svg?raw';
+const pd = (svg: string) => svg.match(/ d="([^"]+)"/)![1];
+
+const S = 0.866, C = 0.5;
+const iso = (x: number, y: number, z = 0) => [+((x - y) * S).toFixed(1), +((x + y) * C - z).toFixed(1)];
+const pts = (...p: number[][]) => p.map((q) => iso(q[0], q[1], q[2] ?? 0).join(',')).join(' ');
+const fl = (X: number, Y: number) => [(X / S + Y / C) / 2, (Y / C - X / S) / 2]; // screen point -> floor point
+const flat = (x: number, y: number, z = 0) => { const [a, b] = iso(x, y, z); return `matrix(${S} ${C} ${-S} ${C} ${a} ${b})`; };
+const box = (X: number, Y: number, w: number, h: number) => {
+  const [cx, cy] = fl(X, Y), x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - w / 2, y1 = cy + w / 2;
+  return {
+    top: pts([x0, y0, h], [x1, y0, h], [x1, y1, h], [x0, y1, h]),
+    right: pts([x1, y0, 0], [x1, y1, 0], [x1, y1, h], [x1, y0, h]),
+    left: pts([x0, y1, 0], [x1, y1, 0], [x1, y1, h], [x0, y1, h]),
+    shadow: pts([x0 + 5, y0 + 9], [x1 + 9, y0 + 9], [x1 + 9, y1 + 12], [x0 + 5, y1 + 12]),
+    face: [X, +(Y - h).toFixed(1)], // centre of the top face, on screen
+  };
+};
+// a vertical S-curve, flat at both ends
+const vs = (a: number[], b: number[]) => { const m = (b[1] - a[1]) / 2; return `M${a[0]} ${a[1]} C${a[0]} ${a[1] + m}, ${b[0]} ${b[1] - m}, ${b[0]} ${b[1]}`; };
+
+const TW = 42, TH = 9; // tile footprint and thickness
+const BW = 118, BH = 54, BY = 210; // the ProfitOS block and its screen y
+const SPINE = -176, OY = 392, OG = 74; // the outcome list: spine x, first row y, row gap
+const DUR = 5;
+const kt = (...t: number[]) => t.map((v) => +v.toFixed(3)).join(';');
+
+const phone = 'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z';
+const sources = [
+  { t: 'Website', k: 'web' },
+  { t: 'Facebook', k: 'fb', d: pd(fb), c: '#0866ff' },
+  { t: 'Instagram', k: 'ig', d: pd(ig), c: 'url(#iso-ig-m)' },
+  { t: 'Google Ads', k: 'ga', d: pd(ga), c: '#4285f4' },
+  { t: 'Calls', k: 'call' },
+].map((s, i) => {
+  const X = (i - 2) * 80, Y = 0;
+  const entry = [(i - 2) * 24, BY - BW * C + 14 + Math.abs(i - 2) * 12]; // under the block's back edges
+  return { ...s, X, Y, tile: box(X, Y, TW, TH), wire: vs([X, Y + TW * C + 4], entry), a: 0.02 * i, b: 0.3 + 0.02 * i };
+});
+const front = BY + BW * C; // the block's front corner, on the floor
+const outs = [
+  { t: 'AI calls in 13 seconds', k: 'call' },
+  { t: 'Scores every lead', k: 'score' },
+  { t: 'Picks the right rep', k: 'rep' },
+  { t: 'Follows up on WhatsApp', k: 'wa', d: pd(wa) },
+  { t: 'Your rep closes the sale', k: 'won' },
+].map((o, i) => {
+  const X = -112, Y = OY + i * OG;
+  const wire = `M0 ${front + 4} C0 ${front + 40}, ${SPINE} ${front + 24}, ${SPINE} ${front + 70} L${SPINE} ${Y} L${X - TW * S - 6} ${Y}`;
+  return { ...o, X, Y, tile: box(X, Y, TW, TH), wire, a: 0.44 + 0.035 * i, b: 0.64 + 0.035 * i };
+});
+const block = box(0, BY, BW, BH);
+const grid = Array.from({ length: 17 }, (_, i) => -640 + i * 80);
+const line = (a: number[], b: number[]) => `M${iso(a[0], a[1]).join(' ')} L${iso(b[0], b[1]).join(' ')}`;
+---
+<div class="iso-m" role="img" aria-label="Leads from website forms, Facebook, Instagram, Google Ads and phone calls flow into ProfitOS. ProfitOS calls each lead in 13 seconds, scores it, picks the right rep, follows up on WhatsApp, and your rep closes the sale.">
+  <svg viewBox="-200 -78 400 812" aria-hidden="true">
+    <defs>
+      <radialGradient id="iso-fade-m"><stop offset=".3" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+      <mask id="iso-mask-m"><ellipse cx="0" cy="190" rx="230" ry="300" fill="url(#iso-fade-m)" /></mask>
+      <linearGradient id="iso-top-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c5a48" /><stop offset="1" stop-color="#0e382f" /></linearGradient>
+      <linearGradient id="iso-ig-m" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75" /><stop offset=".35" stop-color="#fa7e1e" /><stop offset=".6" stop-color="#d62976" /><stop offset="1" stop-color="#4f5bd5" /></linearGradient>
+      <filter id="iso-blur-m" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" /></filter>
+    </defs>
+
+    <g class="iso-grid" mask="url(#iso-mask-m)">
+      {grid.map((g) => <path d={line([g, -640], [g, 640])} />)}
+      {grid.map((g) => <path d={line([-640, g], [640, g])} />)}
+    </g>
+
+    <g class="iso-wire">
+      {sources.map((s) => <path d={s.wire} />)}
+      {outs.map((o) => <path class="out" d={o.wire} />)}
+    </g>
+
+    <g class="iso-anim">
+      {[...sources.map((s) => ({ ...s, c: 'in' })), ...outs.map((o) => ({ ...o, c: 'out' }))].map((w) => (
+        <g class={`iso-dot ${w.c}`} opacity="0">
+          <circle r="8" class="halo" /><circle r="3.6" />
+          <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={w.wire} keyPoints="0;0;1;1" keyTimes={kt(0, w.a, w.b, 1)} calcMode="linear" />
+          <animate attributeName="opacity" dur={`${DUR}s`} repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes={kt(0, w.a, w.a + 0.03, w.b - 0.01, w.b, 1)} />
+        </g>
+      ))}
+    </g>
+
+    <text x="0" y="-52" text-anchor="middle" class="cap">LEADS COME IN</text>
+    {sources.map((s) => {
+      const [cx, cy] = s.tile.face;
+      return (
+        <g class="iso-tile">
+          <polygon class="sh" points={s.tile.shadow} filter="url(#iso-blur-m)" />
+          <polygon class="r" points={s.tile.right} /><polygon class="l" points={s.tile.left} /><polygon class="t" points={s.tile.top} />
+          <g transform={`translate(${cx - 10.5} ${cy - 13}) scale(.875)`} class={`ico ico-${s.k}`}>
+            {s.k === 'web' && <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3Z" /></>}
+            {s.k === 'call' && <path d={phone} />}
+            {s.d && <path d={s.d} fill={s.c} />}
+          </g>
+          <text x={s.X} y={s.Y + TW * C + 30} text-anchor="middle" class="lab-s">{s.t}</text>
+        </g>
+      );
+    })}
+
+    <g class="iso-block">
+      <polygon class="sh" points={box(6, BY + 6, BW + 14, 0).shadow} filter="url(#iso-blur-m)" />
+      <polygon class="r" points={block.right} /><polygon class="l" points={block.left} /><polygon class="t" points={block.top} style="fill:url(#iso-top-m)" />
+      <polygon class="edge" points={block.top} />
+      <g transform={flat(...fl(0, BY), BH)}><use href="#mk" x="-31" y="-25" width="62" height="50" class="mk" /></g>
+      <polygon class="iso-anim beat" points={block.top} opacity="0">
+        <animate attributeName="opacity" dur={`${DUR}s`} repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;.3;.34;.5;1" />
+      </polygon>
+    </g>
+
+    <text x={SPINE + 24} y={OY - 50} class="cap cap-o">PROFITOS TAKES OVER</text>
+    {outs.map((o) => {
+      const [cx, cy] = o.tile.face;
+      return (
+        <g class="iso-tile out">
+          <polygon class="sh" points={o.tile.shadow} filter="url(#iso-blur-m)" />
+          <polygon class="r" points={o.tile.right} /><polygon class="l" points={o.tile.left} /><polygon class="t" points={o.tile.top} />
+          <polygon class="iso-anim lit" points={o.tile.top} opacity="0">
+            <animate attributeName="opacity" dur={`${DUR}s`} repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes={kt(0, o.b, o.b + 0.02, o.b + 0.12, o.b + 0.2, 1)} />
+          </polygon>
+          <g transform={`translate(${cx - 10.5} ${cy - 13}) scale(.875)`} class={`ico ico-o-${o.k}`}>
+            {o.k === 'call' && <path d={phone} />}
+            {o.k === 'score' && <text x="12" y="16.5" text-anchor="middle">86</text>}
+            {o.k === 'rep' && <><circle cx="12" cy="8.5" r="3.6" /><path d="M5 20c.8-3.8 3.5-6 7-6s6.2 2.2 7 6" /></>}
+            {o.k === 'wa' && <path d={o.d} />}
+            {o.k === 'won' && <path d="m5 12.5 4.5 4.5L19 7.5" />}
+          </g>
+          <text x={o.X + TW * S + 20} y={o.Y + 1} class="lab-o">{o.t}</text>
+        </g>
+      );
+    })}
+  </svg>
+</div>

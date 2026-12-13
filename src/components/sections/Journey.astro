@@ -1,5 +1,6 @@
 ---
-// How it works. Desktop shows the isometric scene (IsoFlow.astro); below 900px the hub below takes over.
+// How it works. Desktop shows the isometric scene (IsoFlow.astro), phones and tablets
+// its portrait version (IsoFlowMobile.astro). The hub below is no longer shown; it is kept as markup only.
 // The hub, as one still diagram: lead sources (real logos) on the left, the ProfitOS logo in
 // the middle, and five actions on the right, each a small picture and a short label. The panel is laid
 // out on a 1100x440 grid: the SVG connectors and the HTML items share those coordinates. The only motion
@@ -9,6 +10,7 @@ import ig from '../../../public/logos/instagram.svg?raw';
 import ga from '../../../public/logos/googleads.svg?raw';
 import wa from '../../../public/logos/whatsapp.svg?raw';
 import IsoFlow from '../IsoFlow.astro';
+import IsoFlowMobile from '../IsoFlowMobile.astro';
 const d = (svg: string) => svg.match(/ d="([^"]+)"/)![1];
 
 const sources = [
@@ -35,6 +37,7 @@ const phone = 'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 
 <p class="lede">Every lead lands in one place. ProfitOS does the rest.</p>
 
 <IsoFlow />
+<IsoFlowMobile />
 
 <div class="hub">
   <svg class="hub-lines" viewBox={`0 0 1100 ${H}`} aria-hidden="true">
