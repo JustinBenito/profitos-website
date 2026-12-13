@@ -232,7 +232,7 @@ td.them{color:var(--stone)}
 .toggle button[aria-pressed=true] em{background:var(--forest);color:var(--lime)}
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px;text-align:left}
 @media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}.plan.pop{order:-1}}
+@media(max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}}
 .plan{--d:0s;position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(40px);transition:opacity .8s ease var(--d),transform 1s cubic-bezier(.2,.7,.1,1) var(--d),box-shadow .35s}
 .pricing.in .plan{opacity:1;transform:none}
 .pricing.done .plan{--d:0s!important}
