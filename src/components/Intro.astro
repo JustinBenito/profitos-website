@@ -1,13 +1,15 @@
 ---
-// Logo intro, played once per visit. Minimal: on a dark screen the mark draws itself in a fine line
+// Logo intro, played once per visit. Minimal: on a black screen the mark draws itself in a fine line
 // and fills, the wordmark wipes in beside it, then the dark screen itself shrinks into the hero card
 // (same position and corner radius), so the intro lands exactly on the hero.
 // Click, a key, a scroll or "Skip" ends it. Reduced motion and repeat visits skip it
-// (decided by the inline script in Base.astro before the first paint).
+// (decided by the inline script in Base.astro before the first paint). The hidden starting state lives in CSS,
+// so nothing of the logo shows before the animation begins.
 const p1 = 'M2 39 13 9h22c8 0 13 6 11 13l-1 2c-2 6-8 10-14 10H19l4-10h8c2 0 3-1 4-3v-1c0-1-1-2-2-2H20L9 39Z';
 const p2 = 'M30 1h17l-5 15-4-6-11 9h-9l15-12Z';
 ---
 <div class="intro" aria-hidden="true">
+  <div class="it-bg"></div>
   <div class="it-lock">
     <svg class="it-mk" viewBox="-1 -1 52 42"><path class="it-p1" pathLength="1" d={p1} /><path class="it-p2" pathLength="1" d={p2} /></svg>
     <span class="it-word"><span class="it-wi">profit<b>OS</b></span></span>
@@ -34,7 +36,7 @@ const p2 = 'M30 1h17l-5 15-4-6-11 9h-9l15-12Z';
     const finish = () => {
       if (done) return; done = true;
       try { sessionStorage.setItem('pi', '1'); } catch {}
-      html.classList.remove('intro-lock');
+      html.classList.remove('intro-lock', 'it-landed');
       scrollTo(0, 0);
       root.remove();
       removeEventListener('wheel', skip); removeEventListener('touchmove', skip); removeEventListener('keydown', skip);
@@ -42,25 +44,34 @@ const p2 = 'M30 1h17l-5 15-4-6-11 9h-9l15-12Z';
     const heroIn = () => gsap.from('.hero .h-tag, .hero h1 .ln, .hero h1 .mark, .hero .lede, .hero .hero-cta, .h-cue',
       { opacity: 0, y: 22, duration: 0.9, ease: 'power3.out', stagger: 0.06, clearProps: 'all' });
 
-    gsap.set(word, { width: 0 });
-    gsap.set(paths, { strokeDasharray: 1, strokeDashoffset: 1, fillOpacity: 0 });
 
     const tl = gsap.timeline({ onComplete: finish, defaults: { ease: 'power3.inOut' } });
-    tl.to(paths, { strokeDashoffset: 0, duration: 1, stagger: 0.12 }, 0.2)
-      .to(paths, { fillOpacity: 1, strokeOpacity: 0, duration: 0.45, ease: 'power2.out' }, 1.05)
-      .to(word, { width: 'auto', duration: 0.9, ease: 'expo.inOut' }, 1.25)
-      .fromTo(wi, { xPercent: -30, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.9, ease: 'expo.out' }, 1.45)
-      .to(lock, { opacity: 0, y: -8, duration: 0.4, ease: 'power2.in' }, 2.55)
+    // every step starts before the last one ends, so the whole thing reads as one motion
+    tl.to(paths, { strokeDashoffset: 0, duration: 0.95, stagger: 0.1 }, 0.15)
+      .to(paths, { fillOpacity: 1, duration: 0.6, ease: 'power2.inOut' }, 0.7)
+      .to(paths, { strokeOpacity: 0, duration: 0.4, ease: 'power1.out' }, 1.05)
+      .to(word, { width: 'auto', duration: 0.95, ease: 'expo.inOut' }, 0.95)
+      .fromTo(wi, { xPercent: -30, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.95, ease: 'expo.out' }, 1.1)
+      .to($('.it-skip'), { opacity: 0, duration: 0.3 }, 1.9)
       .add(() => {
-        // the dark screen becomes the hero card
-        const b = document.querySelector('.hero .bars')?.getBoundingClientRect();
-        const rad = getComputedStyle(document.querySelector('.hero .bars') || document.body).borderTopLeftRadius;
-        if (b) gsap.to(root, { clipPath: `inset(${b.top}px ${innerWidth - b.right}px ${Math.max(0, innerHeight - b.bottom)}px ${b.left}px round ${rad})`,
-          duration: 0.8, ease: 'expo.inOut' });
-      }, 2.8)
-      .add(heroIn, 3.3)
-      .to(root, { opacity: 0, duration: 0.45, ease: 'power1.out' }, 3.45)
-      .to($('.it-skip'), { opacity: 0, duration: 0.3 }, 2.55);
+        // the logo glides into the logo in the bar while the black screen closes into the hero card around it
+        const D = 1.05, E = 'expo.inOut';
+        const target = document.querySelector('.nav .logo')?.getBoundingClientRect();
+        const r = lock.getBoundingClientRect();
+        if (target) gsap.to(lock, { x: target.left + target.width / 2 - (r.left + r.width / 2), y: target.top + target.height / 2 - (r.top + r.height / 2),
+          scale: target.width / r.width, duration: D, ease: E });
+        const bars = document.querySelector('.hero .bars');
+        const b = bars?.getBoundingClientRect();
+        if (b) gsap.to(root, { clipPath: `inset(${b.top}px ${innerWidth - b.right}px ${Math.max(0, innerHeight - b.bottom)}px ${b.left}px round ${getComputedStyle(bars!).borderTopLeftRadius})`,
+          duration: D, ease: E });
+        // the black dissolves into the hero underneath as the card settles; the logo stays until it sits on the real one
+        gsap.to($('.it-bg'), { opacity: 0, duration: 0.55, ease: 'power1.inOut', delay: D * 0.55 });
+      }, 2.0)
+      .add(heroIn, 2.6)
+      // the moving logo hands over to the real one in the same spot
+      .call(() => html.classList.add('it-landed'), [], 3.05)
+      .to(lock, { opacity: 0, duration: 0.25, ease: 'power1.out' }, 3.05)
+      .set({}, {}, 3.3);
 
     const skip = () => { tl.kill(); heroIn(); gsap.to(root, { opacity: 0, duration: 0.35, onComplete: finish }); };
     root.addEventListener('click', skip);

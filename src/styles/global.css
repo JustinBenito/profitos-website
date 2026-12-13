@@ -965,11 +965,13 @@ h1 .acc,h2 .acc{padding-right:.04em}
 /* ---------- logo intro (Intro.astro) ---------- */
 html.intro-lock,html.intro-lock body{overflow:hidden}
 html.no-intro .intro{display:none}
-.intro{--u:2.4;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 45%,#0a2a20,#04140f 70%,#020c09);clip-path:inset(0 0 0 0 round 0px);cursor:default}
-.it-lock{display:flex;align-items:center}
+.intro{--u:2.4;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;clip-path:inset(0 0 0 0 round 0px);cursor:default}
+.it-bg{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,#161616,#0a0a0a 65%,#050505)}
+.it-lock{position:relative;display:flex;align-items:center;transform-origin:50% 50%;will-change:transform}
 .it-mk{display:block;width:calc(30px * var(--u));height:calc(24px * var(--u));overflow:visible;color:#eef7f1}
-.it-mk path{fill:currentColor;stroke:currentColor;stroke-width:.6;stroke-linejoin:round}
-.it-word{display:block;overflow:hidden;white-space:nowrap}
+.it-mk path{fill:currentColor;stroke:currentColor;stroke-width:.6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
+.it-word{display:block;width:0;overflow:hidden;white-space:nowrap}
+.it-wi{opacity:0}
 .it-wi{display:inline-block;padding:0 2px 0 calc(8px * var(--u));font:400 calc(24px * var(--u))/1.15 Outfit,sans-serif;letter-spacing:-.03em;color:#eef7f1}
 .it-wi b{font-weight:600}
 .it-skip{position:absolute;right:clamp(18px,4vw,48px);bottom:clamp(16px,4vh,36px);padding:8px 16px;border-radius:999px;border:1px solid rgba(200,228,212,.16);background:transparent;color:rgba(220,238,228,.6);font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:color .2s,border-color .2s}
@@ -979,3 +981,4 @@ html.no-intro .intro{display:none}
 .offscreen *,.offscreen *::before,.offscreen *::after{animation-play-state:paused !important}
 /* performance: the light bar is near-opaque, so skip the costly live blur behind it while scrolling */
 .nav:not(.on-dark) .wrap{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(251,250,247,.95)}
+html.intro-lock:not(.it-landed) .nav .logo{opacity:0}
