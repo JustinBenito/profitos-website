@@ -25,7 +25,7 @@ let yr=false;
 const num=n=>Math.round(n).toLocaleString('en-IN');
 const ENT={n:'Enterprise',f:'Custom limits and a named manager',cta:'Contact sales',href:'https://cal.com/profitos-ai-crm/demo',li:['Custom users','Custom credits','Unlimited leads','Unlimited agents and numbers','2-year audit log']};
 PL[0].f='For small teams getting started';PL[1].f='For teams that live on the phone';PL[2].f='For multi-team sales floors';
-const card=(p,i)=>`<div class="plan${p.pop?" pop":""}" style="--d:${i*.1}s">${p.pop?"<span class=\"badge\">Most popular</span>":""}<h3>${p.n}</h3><p class="pnote">${p.f}</p><div class="price">${p.q?`₹<span class="amt" data-i="${i}">0</span><small> /mo</small>`:"Custom"}</div><p class="pnote">${p.q?"<span class=\"bl\">Billed quarterly</span> · + GST":"Quote for your team"}</p><ul>${p.li.map(l=>`<li>${l}</li>`).join("")}</ul><a class="btn ${p.pop?"pri":"sec"}" href="${p.href}">${p.cta} →</a></div>`;
+const card=(p,i)=>`<div class="plan${p.pop?" pop":""}" style="--d:${i*.1}s">${p.pop?"<span class=\"eb\" aria-hidden=\"true\"><i class=\"eb-s\"></i><i class=\"eb-g1\"></i><i class=\"eb-g2\"></i></span><span class=\"badge\">Most popular</span>":""}<h3>${p.n}</h3><p class="pnote">${p.f}</p><div class="price">${p.q?`₹<span class="amt" data-i="${i}">0</span><small> /mo</small>`:"Custom"}</div><p class="pnote">${p.q?"<span class=\"bl\">Billed quarterly</span> · + GST":"Quote for your team"}</p><ul>${p.li.map(l=>`<li>${l}</li>`).join("")}</ul><a class="btn ${p.pop?"pri":"sec"}" href="${p.href}">${p.cta} →</a></div>`;
 $('plans').innerHTML=PL.map(card).join('')+card(ENT,3);
 const tg=document.querySelector('.toggle'),kn=tg.querySelector('.tg-k');
 const knob=()=>{const on=yr?$('by'):$('bq');kn.style.width=on.offsetWidth+'px';kn.style.transform=`translateX(${on.offsetLeft-4}px)`};
@@ -38,7 +38,7 @@ document.querySelectorAll('#plans .was-v').forEach(el=>{el.textContent=yr?'₹'+
 document.querySelectorAll('#plans .bl').forEach(el=>el.textContent=yr?'Billed yearly':'Billed quarterly')};
 $('bq').onclick=()=>{if(!yr)return;yr=false;rP(p=>p.y)};$('by').onclick=()=>{if(yr)return;yr=true;rP(p=>p.q)};
 addEventListener('resize',knob);document.fonts&&document.fonts.ready.then(knob);
-const sec=$('pricing');
+const sec=$('pricing');const ebs=sec.querySelector('.eb-defs');if(ebs){if(reduce)sec.classList.add('eb-off');else if('IntersectionObserver' in window)new IntersectionObserver(es=>{es[0].isIntersecting?ebs.unpauseAnimations():ebs.pauseAnimations()}).observe(sec)}
 const show=()=>{if(shown)return;shown=true;sec.classList.add('in');setTimeout(()=>sec.classList.add('done'),1700);setTimeout(()=>rP(()=>0,1400),250)};
 if(reduce||!('IntersectionObserver' in window)){sec.classList.add('in','done');shown=true;rP()}else{rP(()=>0,0);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){show();io.disconnect()}},{threshold:.2});io.observe($('plans'))}
 document.querySelectorAll('#plans .plan').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));

@@ -833,3 +833,16 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .tm-card small{display:block;margin-top:1px;font-size:13px;color:var(--stone)}
 @media(max-width:720px){.tm{gap:14px;margin-top:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.tm-track{gap:14px}.tm-card{width:296px;padding:22px 22px 18px;border-radius:20px}.tm-card blockquote{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.tm-row{overflow-x:auto}.tm-card[aria-hidden]{display:none}}
+/* Growth: electric border */
+.eb-defs{position:absolute;width:0;height:0;overflow:hidden}
+.plan.pop{border-color:transparent}
+.eb{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2}
+.eb i{position:absolute;inset:0;border-radius:inherit}
+.eb-s{border:2px solid #c6f28e;filter:url(#eb-f)}
+.eb-g1{border:2px solid rgba(168,226,106,.75);filter:blur(1.5px)}
+.eb-g2{border:2px solid #a8e26a;filter:blur(6px)}
+.plan.pop .eb{z-index:2}
+.plan.pop>*:not(.eb){position:relative;z-index:1}
+.eb-off .eb-s{filter:none}
+.plan.pop{animation:ebglow 3.2s ease-in-out infinite}
+@keyframes ebglow{0%,100%{box-shadow:0 30px 70px -30px rgba(0,0,0,.55),0 0 34px -6px rgba(168,226,106,.45)}50%{box-shadow:0 30px 70px -30px rgba(0,0,0,.55),0 0 56px -4px rgba(168,226,106,.7)}}
