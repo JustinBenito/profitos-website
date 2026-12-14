@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
+const ogImage = new URL('/og.png', Astro.site).href;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -14,8 +15,18 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <script is:inline>(function(){var h=document.documentElement;try{if(location.search.indexOf('intro')<0&&(sessionStorage.getItem('pi')||matchMedia('(prefers-reduced-motion: reduce)').matches)){h.classList.add('no-intro');return}}catch(e){}h.classList.add('intro-lock');try{history.scrollRestoration='manual'}catch(e){}})()</script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
