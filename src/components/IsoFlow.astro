@@ -141,7 +141,7 @@ const [wx, wy] = top(last.x, last.y);
       <polygon class="sh" points={box(0, 0, BW + 20, 0).shadow} filter="url(#iso-blur)" />
       <polygon class="r" points={block.right} /><polygon class="l" points={block.left} /><polygon class="t" points={block.top} />
       <polygon class="edge" points={block.top} />
-      <g transform={flat(0, 0, BH)}><use href="#mk" x="-44" y="-35" width="88" height="70" class="mk" /></g>
+      <g transform={flat(0, 0, BH)}><use href="#mk" x="-30" y="-35" width="60" height="70" class="mk" /></g>
       <polygon class="iso-anim beat" points={block.top} opacity="0">
         <animate attributeName="opacity" dur={`${DUR}s`} repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;.3;.34;.5;1" />
       </polygon>

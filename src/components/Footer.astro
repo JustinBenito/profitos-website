@@ -10,7 +10,7 @@
 </div></footer>
 
 <script>
-  // Halftone wordmark: "profitOS" (Outfit, as in the logo) is drawn off-screen, sampled on a dot grid,
+  // Halftone wordmark: "profitOS" (Elms Sans, as in the logo) is drawn off-screen, sampled on a dot grid,
   // and each dot is sized by how much of its cell the letters cover, with a light ragged shading so it
   // reads as print halftone. The bottom of the word is cropped by the page edge. Dots grow in when the
   // footer scrolls into view and swell around the pointer.
@@ -31,7 +31,7 @@
       g = W < 600 ? Math.max(3, W / 115) : Math.max(4.5, Math.min(8, W / 160));
       // lay the word out at a probe size, then scale it to the full width
       const off = document.createElement('canvas'), o = off.getContext('2d')!;
-      const set = (fs: number, w: number) => (o.font = `${w} ${fs}px Outfit, sans-serif`);
+      const set = (fs: number, w: number) => (o.font = `${w} ${fs}px "Elms Sans", sans-serif`);
       set(100, 400); const a = o.measureText('profit').width;
       set(100, 600); const b = o.measureText('OS').width;
       const fs = (100 * W) / (a + b) * 0.995;
@@ -95,6 +95,6 @@
     new IntersectionObserver(([e]) => { if (e.isIntersecting && !shown) { shown = true; t0 = performance.now(); kick(); } }, { threshold: 0.2 }).observe(box);
     let rt = 0;
     new ResizeObserver(() => { clearTimeout(rt); rt = window.setTimeout(build, 80); }).observe(box);
-    Promise.all([document.fonts.load('400 100px Outfit'), document.fonts.load('600 100px Outfit')]).then(build, build);
+    Promise.all([document.fonts.load('400 100px "Elms Sans"'), document.fonts.load('600 100px "Elms Sans"')]).then(build, build);
   }
 </script>

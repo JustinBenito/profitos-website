@@ -125,7 +125,7 @@ const labY = (Y: number) => Y + TW * C + 22; // first label line under a tile
       <polygon class="sh" points={box(5, 5, BW + 12, 0).shadow} filter="url(#iso-blur-m)" />
       <polygon class="r" points={block.right} /><polygon class="l" points={block.left} /><polygon class="t" points={block.top} style="fill:url(#iso-top-m)" />
       <polygon class="edge" points={block.top} />
-      <g transform={flat(0, 0, BH)}><use href="#mk" x="-23" y="-18.5" width="46" height="37" class="mk" /></g>
+      <g transform={flat(0, 0, BH)}><use href="#mk" x="-16" y="-18.5" width="32" height="37" class="mk" /></g>
       <polygon class="iso-anim beat" points={block.top} opacity="0">
         <animate attributeName="opacity" dur={`${DUR}s`} repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;.3;.34;.5;1" />
       </polygon>

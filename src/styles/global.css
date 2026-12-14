@@ -1,17 +1,15 @@
-@import '@fontsource/instrument-sans/400.css';
-@import '@fontsource/instrument-sans/500.css';
-@import '@fontsource/instrument-sans/600.css';
+@import '@fontsource/elms-sans/400.css';
+@import '@fontsource/elms-sans/500.css';
+@import '@fontsource/elms-sans/600.css';
 @import '@fontsource/instrument-serif/latin-400-italic.css';
-@import '@fontsource/outfit/400.css';
-@import '@fontsource/outfit/600.css';
 
 /* VOICE occasion: a confident SaaS launch page for sales teams, calm and premium
    IDEA one lead's journey: the page follows "Arun" from enquiry to enrolled, chapter by chapter
    PICTURE a live product window on a grainy forest stage: lead in, AI call, transcript, CRM fills, WhatsApp sent
    COLOUR brand kit: paper #F3F1EC, card #FBFAF7, ink #141714, stone #5F635D, forest #0E382F, signal #1F9074, lime from the social posts
-   TYPE Instrument Sans for display and text, Instrument Serif Italic for important terms, Outfit only in the wordmark; bracketed uppercase tagline as in the kit
+   TYPE Elms Sans for display and text and the wordmark, Instrument Serif Italic for important terms; bracketed uppercase tagline as in the kit
    LAYOUT title across the top, product stage full width beneath; phone stacks title, stage, CTAs */
-:root{color-scheme:light;--paper:#f3f1ec;--card:#fbfaf7;--ink:#141714;--stone:#5f635d;--forest:#0e382f;--signal:#1f9074;--signal-ink:#167058;--lime:#a8e26a;--sans:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;--serif:"Instrument Serif","Apple Garamond",Garamond,serif;--line:#dcd9d1;--mint:#dcefe6}
+:root{color-scheme:light;--paper:#f3f1ec;--card:#fbfaf7;--ink:#141714;--stone:#5f635d;--forest:#0e382f;--signal:#1f9074;--signal-ink:#167058;--lime:#a8e26a;--sans:"Elms Sans",ui-sans-serif,system-ui,sans-serif;--serif:"Instrument Serif","Apple Garamond",Garamond,serif;--line:#dcd9d1;--mint:#dcefe6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;scrollbar-color:var(--forest) var(--paper);accent-color:var(--signal-ink)}
 ::selection{background:var(--lime);color:var(--forest)}
@@ -50,9 +48,9 @@ a{color:inherit}
 .nav{position:sticky;top:0;z-index:20;padding:12px max(3vw,12px) 0;pointer-events:none}
 .nav .wrap{pointer-events:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;max-width:1120px;margin:0 auto;padding:8px 8px 8px 18px;border-radius:18px;background:rgba(251,250,247,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px rgba(20,23,20,.07);transition:box-shadow .3s,background .3s}
 .nav.scrolled .wrap{background:rgba(251,250,247,.86);box-shadow:0 0 0 1px rgba(20,23,20,.08),0 10px 30px -14px rgba(20,23,20,.22)}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:400 24px Outfit,sans-serif;letter-spacing:-.03em}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:400 24px "Elms Sans",sans-serif;letter-spacing:-.03em}
 .logo b{font-weight:600}
-.logo svg{width:30px;height:24px}
+.logo svg{width:20.5px;height:24px}
 .nav .logo{justify-self:start;font-size:22px}
 .links{display:flex;gap:2px;padding:4px;border-radius:12px}
 .links a{text-decoration:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:9px;color:var(--stone);transition:color .2s,background .2s}
@@ -774,7 +772,7 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .iso-m svg{display:block;width:100%;height:auto;overflow:visible}
 @media(max-width:900px){.iso{display:none}.iso-m{display:block}}
 .iso-m .lab-m{fill:#2b2f2a;font:500 15px var(--sans,Inter),sans-serif;letter-spacing:-.01em}
-.iso-m .name-m{fill:var(--ink);font:400 15px Outfit,sans-serif;letter-spacing:-.03em}
+.iso-m .name-m{fill:var(--ink);font:400 15px "Elms Sans",sans-serif;letter-spacing:-.03em}
 .iso-m .name-m tspan{font-weight:600}
 .iso-m svg .cap{font-size:10.5px;letter-spacing:.12em}
 .iso-grid path{fill:none;stroke:#e2ded5;stroke-width:1}
@@ -818,7 +816,7 @@ h1 .acc,h2 .acc{padding-right:.04em}
 .iso-tag path{fill:var(--forest)}
 .iso-tag text{fill:var(--lime);font:600 16px var(--sans,Inter),sans-serif}
 @media(prefers-reduced-motion:reduce){.iso-anim{display:none}}
-:is(.iso,.iso-m) .name{fill:var(--ink);font:400 24px Outfit,sans-serif;letter-spacing:-.03em}
+:is(.iso,.iso-m) .name{fill:var(--ink);font:400 24px "Elms Sans",sans-serif;letter-spacing:-.03em}
 :is(.iso,.iso-m) .name tspan{font-weight:600}
 
 /* testimonials: two rows of equal cards drifting in opposite directions, faded at both edges */
@@ -968,11 +966,11 @@ html.no-intro .intro{display:none}
 .intro{--u:2.4;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;clip-path:inset(0 0 0 0 round 0px);cursor:default}
 .it-bg{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,#161616,#0a0a0a 65%,#050505)}
 .it-lock{position:relative;display:flex;align-items:center;transform-origin:50% 50%;will-change:transform}
-.it-mk{display:block;width:calc(30px * var(--u));height:calc(24px * var(--u));overflow:visible;color:#eef7f1}
-.it-mk path{fill:currentColor;stroke:currentColor;stroke-width:.6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
+.it-mk{display:block;width:calc(20.5px * var(--u));height:calc(24px * var(--u));overflow:visible;color:#eef7f1}
+.it-mk path{fill:currentColor;stroke:currentColor;stroke-width:24;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
 .it-word{display:block;width:0;overflow:hidden;white-space:nowrap}
 .it-wi{opacity:0}
-.it-wi{display:inline-block;padding:0 2px 0 calc(8px * var(--u));font:400 calc(24px * var(--u))/1.15 Outfit,sans-serif;letter-spacing:-.03em;color:#eef7f1}
+.it-wi{display:inline-block;padding:0 2px 0 calc(8px * var(--u));font:400 calc(24px * var(--u))/1.15 "Elms Sans",sans-serif;letter-spacing:-.03em;color:#eef7f1}
 .it-wi b{font-weight:600}
 .it-skip{position:absolute;right:clamp(18px,4vw,48px);bottom:clamp(16px,4vh,36px);padding:8px 16px;border-radius:999px;border:1px solid rgba(200,228,212,.16);background:transparent;color:rgba(220,238,228,.6);font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:color .2s,border-color .2s}
 .it-skip:hover{color:#fff;border-color:rgba(200,228,212,.4)}
